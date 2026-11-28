@@ -518,24 +518,6 @@ def save_order(customer_name, customer_email, promo_code, total):
 # STORE HEADER
 # ---------------------------------------------------------
 bag_count=sum(st.session_state.cart.values())
-storefront_background = image_data_uri("images/bold-attribution-background-v4.png")
-if storefront_background:
-    st.markdown(
-        f"""
-        <style>
-          .stApp:has(.storefront-shell) {{
-            background-color: #FFF4E8 !important;
-            background-image: linear-gradient(rgba(255,248,235,.38), rgba(255,248,235,.52)),
-                              url('{storefront_background}') !important;
-            background-size: auto, cover;
-            background-position: center, center top;
-            background-attachment: fixed;
-          }}
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
 st.markdown(f'''<div class="storefront-shell">
 <div class="shop-announcement">SMALL BATCH. BIG FLAVOR. FIND YOUR HEAT.</div>
 <nav class="shop-nav"><div><a href="#sauce-collection">HOT SAUCES</a><a href="#your-bag">YOUR BAG ({bag_count})</a></div></nav>
