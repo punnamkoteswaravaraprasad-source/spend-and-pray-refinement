@@ -1,4 +1,3 @@
-from branding import logo_html
 import base64
 import csv
 import uuid
@@ -403,18 +402,19 @@ st.markdown(
 st.markdown(
     """
     <style>
-      .stApp:has(.storefront-shell) {background:#FFF4E8!important;background-image:none!important;}
       .stApp:has(.storefront-shell) .block-container {max-width:1440px;padding:1.1rem 2.4rem 3.5rem!important;}
       .stApp:has(.storefront-shell) .shop-announcement {color:#7D2817!important;}
       .stApp:has(.storefront-shell) .shop-nav {border-bottom:1px solid #EAD9C7;padding:.6rem 0 1.1rem;margin-bottom:1rem;}
       .stApp:has(.storefront-shell) .shop-nav a {color:#3C2B22!important;font-weight:700;}
+      .stApp:has(.storefront-shell) .shop-nav {flex-wrap:wrap;gap:1rem;}
+
       .stApp:has(.storefront-shell) .shop-hero {grid-template-columns:1fr 1.1fr;min-height:480px;background:#FCE8D5!important;border:1px solid #F0D4BE!important;border-radius:18px;overflow:hidden;}
       .stApp:has(.storefront-shell) .shop-hero-copy {padding:clamp(1.5rem,3vw,3.2rem);}
       .stApp:has(.storefront-shell) .shop-hero h1 {font-family:Georgia,serif!important;color:#241C18!important;font-size:clamp(2.8rem,4.4vw,4.8rem)!important;line-height:1.02!important;}
       .stApp:has(.storefront-shell) .shop-hero h1 + p {color:#554338!important;}
       .stApp:has(.storefront-shell) .shop-cta {background:#C83D17!important;border-color:#C83D17!important;color:#fff!important;}
       .stApp:has(.storefront-shell) .shop-feature {display:flex;align-items:stretch;justify-content:stretch;min-width:0;height:540px;padding:1.1rem;background:#F8E5D2!important;}
-      .stApp:has(.storefront-shell) .shop-feature img {display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:1px solid rgba(87,47,25,.12);border-radius:14px;box-shadow:0 14px 34px rgba(83,47,26,.12);}
+      .stApp:has(.storefront-shell) .shop-feature img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;border:1px solid rgba(87,47,25,.12);border-radius:14px;box-shadow:0 14px 34px rgba(83,47,26,.12);}
       .stApp:has(.storefront-shell) .section-heading {color:#241C18!important;}
       .stApp:has(.storefront-shell) .product-name {color:#38251E!important;}
       .stApp:has(.storefront-shell) .product-price {color:#B93618!important;}
@@ -453,6 +453,8 @@ from catalog import PRODUCTS as CATALOG_PRODUCTS
 products = []
 for item in CATALOG_PRODUCTS:
     product = dict(item)
+    if product["id"] == 2:
+        product["image"] = "images/products/mango-habanero-reference.png"
     if product["id"] == 1:
         product["name"] = "Classic Red Hot Sauce"
     products.append(product)
@@ -516,10 +518,28 @@ def save_order(customer_name, customer_email, promo_code, total):
 # STORE HEADER
 # ---------------------------------------------------------
 bag_count=sum(st.session_state.cart.values())
+storefront_background = image_data_uri("images/bold-attribution-background-v4.png")
+if storefront_background:
+    st.markdown(
+        f"""
+        <style>
+          .stApp:has(.storefront-shell) {{
+            background-color: #FFF4E8 !important;
+            background-image: linear-gradient(rgba(255,248,235,.38), rgba(255,248,235,.52)),
+                              url('{storefront_background}') !important;
+            background-size: auto, cover;
+            background-position: center, center top;
+            background-attachment: fixed;
+          }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
 st.markdown(f'''<div class="storefront-shell">
 <div class="shop-announcement">SMALL BATCH. BIG FLAVOR. FIND YOUR HEAT.</div>
-<nav class="shop-nav">{logo_html()}<div><a href="#sauce-collection">HOT SAUCES</a><a href="#your-bag">YOUR BAG ({bag_count})</a></div></nav>
-<section class="shop-hero"><div class="shop-hero-copy"><h1 class="store-title">Small batch.<br>Big flavor.</h1><p>Six signature sauces. Find your heat.</p><a class="shop-cta" href="#sauce-collection">Shop sauces <span>→</span></a><small>Demonstration store · No real payments</small></div><div class="shop-feature"><img src="{storefront_photo}" alt="A warm, natural still life of dried red peppers" loading="eager"></div></section>
+<nav class="shop-nav"><div><a href="#sauce-collection">HOT SAUCES</a><a href="#your-bag">YOUR BAG ({bag_count})</a></div></nav>
+<section class="shop-hero"><div class="shop-hero-copy"><h1 class="store-title">Small batch.<br>Big flavor.</h1><p>Six signature sauces. Find your heat.</p><a class="shop-cta" href="#sauce-collection">Shop sauces <span>→</span></a></div><div class="shop-feature"><img src="{storefront_photo}" alt="A still life of dried red chilies" loading="eager"></div></section>
 </div>''',unsafe_allow_html=True)
 
 # ---------------------------------------------------------
@@ -686,10 +706,10 @@ else:
         st.markdown('<div class="section-kicker">Almost there</div>', unsafe_allow_html=True)
         st.markdown("### Customer details")
         with st.form("checkout_form"):
-            customer_name = st.text_input("Full name", placeholder="Use a fictional name for this demo", key="checkout_name")
+            customer_name = st.text_input("Full name", placeholder="Enter a name", key="checkout_name")
             customer_email = st.text_input("Email address (optional)", placeholder="you@example.com", key="checkout_email")
             promo_code = st.text_input("Promo code (optional)", placeholder="Enter your campaign promo code")
-            st.caption("Promo codes are recorded with your order for campaign attribution. This demo does not calculate discounts.")
+            st.caption("Promo codes are recorded with your order for campaign tracking.")
             place_order = st.form_submit_button(
                 "Place order  →",
                 type="primary",
@@ -706,7 +726,6 @@ else:
               <div class="summary-line"><span>Subtotal</span><b>${subtotal:.2f}</b></div>
               <div class="summary-line"><span>Shipping</span><b>Free</b></div>
               <div class="summary-total"><span>Order total</span><b>${subtotal:.2f}</b></div>
-              <div class="summary-footnote">No payment is collected. This is a prototype checkout.</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -722,7 +741,6 @@ else:
             st.success(" Your order has been placed!")
             st.write(f"**Order ID:** {order['order_id']}")
             st.write(f"**Order total:** ${order['order_total']:.2f}")
-            st.caption("No real payment was collected. Your order was saved to the prototype.")
             st.session_state.last_completed_order_id = order["order_id"]
             st.session_state.cart = {}
             st.session_state.pop("checkout_token", None)
@@ -736,15 +754,7 @@ if st.session_state.get("last_order"):
     st.text(f"Customer: {confirmed['customer_name']}")
     st.text(f"Items: {confirmed['items']}")
     st.text(f"Total: ${float(confirmed['order_total']):.2f}")
-    st.caption("Demonstration order only. No payment was collected.")
-# PROTOTYPE TRANSPARENCY
-# ---------------------------------------------------------
-with st.expander("About this prototype"):
-    st.write(
-        "This storefront demonstrates the customer shopping journey and marketing campaign tracking. "
-        "Orders are saved locally to the prototype data file so they can appear in the business dashboard. "
-        "This is a demonstration checkout and does not process payments."
-    )
+
 
 if st.session_state.get("last_completed_order_id"):
     display_customer_feedback(st.session_state.last_completed_order_id)

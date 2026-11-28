@@ -54,7 +54,6 @@ if st.session_state.user_role is None:
                 unsafe_allow_html=True,
             )
 
-    st.caption("Academic demonstration · No real payments · Use fictional details")
 else:
     if st.session_state.user_role == "Business Owner":
         pages=[st.Page("pages/owner_overview.py",title="Business Process",default=True),

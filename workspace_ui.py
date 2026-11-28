@@ -1,3 +1,4 @@
+from artwork_preview import artwork_css
 """Shared owner workspace components and chart presentation."""
 from html import escape
 from pathlib import Path
