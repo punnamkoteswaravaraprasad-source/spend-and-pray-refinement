@@ -1,0 +1,162 @@
+order_id,order_date,customer_name,customer_email,items,order_total,promo_code,campaign_id,utm_source,utm_medium,utm_campaign,match_status
+ORD-7D4BF3BC,2026-11-15T14:45:00+00:00,Demo customer 001,,Smoky Chipotle x1; Classic Red Hot Sauce x1,22.97,,,,,,Unattributed
+ORD-DEB278C8,2026-10-02T16:00:00+00:00,Demo customer 002,,Mango Habanero x1; Smoky Chipotle x2; Classic Red Hot Sauce x1,37.96,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-D4B37C19,2026-10-10T14:45:00+00:00,Demo customer 003,,Ghost Pepper x2; Mango Habanero x2,43.96,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-9AE51749,2026-10-30T20:15:00+00:00,Demo customer 004,,Pineapple Jalapeño x2,25.97,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-5E739BD7,2026-10-25T14:30:00+00:00,Demo customer 005,,Pineapple Jalapeño x1; Mango Habanero x1; Classic Red Hot Sauce x1,26.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-CF29FEA9,2026-10-04T15:15:00+00:00,Demo customer 006,,Smoky Chipotle x1; Classic Red Hot Sauce x1,22.97,,,,,,Unattributed
+ORD-10D43C47,2026-10-26T10:45:00+00:00,Demo customer 007,,Roasted Garlic x1,14.98,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-83EA23F2,2026-10-28T16:00:00+00:00,Demo customer 008,,Ghost Pepper x2; Smoky Chipotle x1,35.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-3B5961A5,2026-10-16T13:45:00+00:00,Demo customer 009,,Roasted Garlic x1,14.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-7EF7324C,2026-10-02T13:30:00+00:00,Demo customer 010,,Mango Habanero x1; Ghost Pepper x2; Classic Red Hot Sauce x1,35.96,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-47558B2A,2026-10-09T20:15:00+00:00,Demo customer 011,,Classic Red Hot Sauce x1; Mango Habanero x1; Pineapple Jalapeño x1,31.47,,,,,,Unattributed
+ORD-FD8F720E,2026-11-17T18:30:00+00:00,Demo customer 012,,Ghost Pepper x1; Classic Red Hot Sauce x1; Mango Habanero x2,43.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-64C7D652,2026-11-16T14:00:00+00:00,Demo customer 013,,Classic Red Hot Sauce x1; Pineapple Jalapeño x1; Mango Habanero x1,32.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-EC21FFC9,2026-11-06T16:15:00+00:00,Demo customer 014,,Classic Red Hot Sauce x1,13.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-AA28623F,2026-10-10T14:45:00+00:00,Demo customer 015,,Ghost Pepper x1,16.98,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-98833A61,2026-10-05T14:00:00+00:00,Demo customer 016,,Roasted Garlic x1,14.98,,,,,,Unattributed
+ORD-A6EFB267,2026-10-17T14:45:00+00:00,Demo customer 017,,Ghost Pepper x3; Classic Red Hot Sauce x1,47.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-F46B09C4,2026-11-16T17:00:00+00:00,Demo customer 018,,Classic Red Hot Sauce x1; Roasted Garlic x1,24.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-AF2B4AB9,2026-10-27T17:45:00+00:00,Demo customer 019,,Classic Red Hot Sauce x1,13.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-31B1986F,2026-10-20T14:15:00+00:00,Demo customer 020,,Ghost Pepper x1; Mango Habanero x1,26.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-494570EA,2026-11-03T21:45:00+00:00,Demo customer 021,,Classic Red Hot Sauce x2; Smoky Chipotle x1,26.97,,,,,,Unattributed
+ORD-1CE093FE,2026-10-20T17:30:00+00:00,Demo customer 022,,Mango Habanero x1; Pineapple Jalapeño x2,31.47,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-F84783FB,2026-10-26T14:00:00+00:00,Demo customer 023,,Ghost Pepper x1; Mango Habanero x1,26.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-18A82EC8,2026-11-02T17:45:00+00:00,Demo customer 024,,Pineapple Jalapeño x1,15.48,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-C99A1B75,2026-10-09T19:15:00+00:00,Demo customer 025,,Roasted Garlic x1,14.98,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-E2CA5032,2026-10-28T11:30:00+00:00,Demo customer 026,,Mango Habanero x1,15.98,,,,,,Unattributed
+ORD-A107B2B3,2026-09-27T18:00:00+00:00,Demo customer 027,,Smoky Chipotle x2; Roasted Garlic x1; Classic Red Hot Sauce x1,35.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-23251558,2026-10-12T18:30:00+00:00,Demo customer 028,,Smoky Chipotle x1; Roasted Garlic x1; Classic Red Hot Sauce x1; Ghost Pepper x1,47.96,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-B05B3491,2026-11-16T13:30:00+00:00,Demo customer 029,,Smoky Chipotle x1; Pineapple Jalapeño x1,25.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-52A444BC,2026-11-07T15:45:00+00:00,Demo customer 030,,Roasted Garlic x1,14.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-99C8A074,2026-10-15T19:30:00+00:00,Demo customer 031,,Ghost Pepper x1; Classic Red Hot Sauce x1,22.97,,,,,,Unattributed
+ORD-BE92BDA7,2026-10-05T20:45:00+00:00,Demo customer 032,,Ghost Pepper x1; Pineapple Jalapeño x1,25.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-A010DF33,2026-11-02T12:45:00+00:00,Demo customer 033,,Classic Red Hot Sauce x1,13.98,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-C7559976,2026-11-16T16:45:00+00:00,Demo customer 034,,Roasted Garlic x3,29.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-1C461075,2026-11-11T19:00:00+00:00,Demo customer 035,,Mango Habanero x1; Classic Red Hot Sauce x1,22.97,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-2B434CE9,2026-11-07T18:45:00+00:00,Demo customer 036,,Smoky Chipotle x1; Roasted Garlic x1,24.97,,,,,,Unattributed
+ORD-690726DE,2026-10-21T10:00:00+00:00,Demo customer 037,,Smoky Chipotle x2; Mango Habanero x1; Classic Red Hot Sauce x1,35.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-16AB14F8,2026-10-09T16:15:00+00:00,Demo customer 038,,Smoky Chipotle x1; Roasted Garlic x2,29.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-8C891F2D,2026-11-17T13:30:00+00:00,Demo customer 039,,Classic Red Hot Sauce x1; Smoky Chipotle x1,23.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-0317477A,2026-10-13T17:30:00+00:00,Demo customer 040,,Smoky Chipotle x2; Roasted Garlic x1; Mango Habanero x1,43.96,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-F7EADA45,2026-11-15T11:45:00+00:00,Demo customer 041,,Roasted Garlic x2; Mango Habanero x1,32.97,,,,,,Unattributed
+ORD-0E63809B,2026-11-06T14:00:00+00:00,Demo customer 042,,Roasted Garlic x1; Pineapple Jalapeño x1; Ghost Pepper x1,35.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-514E917F,2026-11-18T20:30:00+00:00,Demo customer 043,,Mango Habanero x1; Classic Red Hot Sauce x1,22.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-CD7576EB,2026-11-04T14:00:00+00:00,Demo customer 044,,Classic Red Hot Sauce x1,13.98,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-5D163F82,2026-11-01T14:30:00+00:00,Demo customer 045,,Roasted Garlic x1; Classic Red Hot Sauce x1,22.97,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-AE22A956,2026-10-08T12:00:00+00:00,Demo customer 046,,Smoky Chipotle x1; Pineapple Jalapeño x1,25.97,,,,,,Unattributed
+ORD-586ADA1C,2026-10-24T17:30:00+00:00,Demo customer 047,,Smoky Chipotle x1; Mango Habanero x1; Pineapple Jalapeño x1,31.47,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-08078665,2026-10-17T09:00:00+00:00,Demo customer 048,,Smoky Chipotle x1; Roasted Garlic x1; Classic Red Hot Sauce x1,26.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-C31E8CCC,2026-10-11T18:00:00+00:00,Demo customer 049,,Mango Habanero x1,15.98,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-D3AF4BDE,2026-11-10T21:45:00+00:00,Demo customer 050,,Mango Habanero x1,15.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-8C153B57,2026-11-05T21:15:00+00:00,Demo customer 051,,Mango Habanero x1; Pineapple Jalapeño x1,25.97,,,,,,Unattributed
+ORD-D720EC3B,2026-10-10T12:00:00+00:00,Demo customer 052,,Roasted Garlic x2,24.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-2199F323,2026-10-09T11:30:00+00:00,Demo customer 053,,Smoky Chipotle x1; Pineapple Jalapeño x1,25.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-946282A3,2026-10-26T18:00:00+00:00,Demo customer 054,,Smoky Chipotle x1,14.48,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-A8DC3BCA,2026-10-29T10:00:00+00:00,Demo customer 055,,Roasted Garlic x1; Classic Red Hot Sauce x2; Ghost Pepper x1,35.96,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-D61176AC,2026-10-03T20:30:00+00:00,Demo customer 056,,Roasted Garlic x1; Smoky Chipotle x1,23.97,,,,,,Unattributed
+ORD-EADD2250,2026-11-07T15:00:00+00:00,Demo customer 057,,Mango Habanero x1; Smoky Chipotle x1,23.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-34E39526,2026-10-23T12:15:00+00:00,Demo customer 058,,Classic Red Hot Sauce x1,13.98,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-862075CC,2026-11-07T14:45:00+00:00,Demo customer 059,,Roasted Garlic x1; Classic Red Hot Sauce x1; Ghost Pepper x2,47.96,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-6F2B2FF7,2026-10-09T09:15:00+00:00,Demo customer 060,,Ghost Pepper x1; Classic Red Hot Sauce x1,22.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-895B1D93,2026-11-06T16:45:00+00:00,Demo customer 061,,Classic Red Hot Sauce x1; Ghost Pepper x1,28.97,,,,,,Unattributed
+ORD-04522308,2026-10-20T10:00:00+00:00,Demo customer 062,,Ghost Pepper x1; Mango Habanero x1,26.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-CEE2152B,2026-11-11T11:30:00+00:00,Demo customer 063,,Classic Red Hot Sauce x1; Mango Habanero x1; Ghost Pepper x1; Roasted Garlic x1,39.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-BD7E9BCE,2026-10-26T09:30:00+00:00,Demo customer 064,,Ghost Pepper x2,28.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-535F8DBD,2026-10-24T21:15:00+00:00,Demo customer 065,,Pineapple Jalapeño x1,15.48,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-D2D3AE75,2026-10-31T20:00:00+00:00,Demo customer 066,,Roasted Garlic x1; Smoky Chipotle x1; Mango Habanero x1,32.97,,,,,,Unattributed
+ORD-8A673FDF,2026-11-17T20:45:00+00:00,Demo customer 067,,Classic Red Hot Sauce x1; Roasted Garlic x1,24.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-2516F11B,2026-09-27T13:15:00+00:00,Demo customer 068,,Pineapple Jalapeño x1; Classic Red Hot Sauce x2,26.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-A7F906DA,2026-10-06T20:30:00+00:00,Demo customer 069,,Ghost Pepper x1,16.98,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-8BC17D68,2026-10-20T18:45:00+00:00,Demo customer 070,,Mango Habanero x1; Pineapple Jalapeño x1,25.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-B4675E83,2026-10-12T14:00:00+00:00,Demo customer 071,,Smoky Chipotle x2; Classic Red Hot Sauce x1,26.97,,,,,,Unattributed
+ORD-834E1157,2026-11-12T09:15:00+00:00,Demo customer 072,,Ghost Pepper x2,28.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-0E574C44,2026-10-11T17:45:00+00:00,Demo customer 073,,Smoky Chipotle x2; Mango Habanero x1,32.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-5AF90E43,2026-10-21T11:30:00+00:00,Demo customer 074,,Pineapple Jalapeño x1,15.48,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-1E984654,2026-11-03T20:15:00+00:00,Demo customer 075,,Ghost Pepper x1; Roasted Garlic x1,24.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-922FF99D,2026-10-01T21:15:00+00:00,Demo customer 076,,Mango Habanero x1; Roasted Garlic x1,24.97,,,,,,Unattributed
+ORD-3816E1DC,2026-10-27T18:30:00+00:00,Demo customer 077,,Pineapple Jalapeño x1; Smoky Chipotle x1; Classic Red Hot Sauce x1; Roasted Garlic x1,39.96,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-4675E196,2026-10-16T15:30:00+00:00,Demo customer 078,,Ghost Pepper x1; Roasted Garlic x1,24.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-3DB9832C,2026-10-24T11:30:00+00:00,Demo customer 079,,Roasted Garlic x1,14.98,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-6955BE6E,2026-11-14T20:15:00+00:00,Demo customer 080,,Pineapple Jalapeño x1; Ghost Pepper x2; Roasted Garlic x1,47.96,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-F68D03D2,2026-10-26T13:15:00+00:00,Demo customer 081,,Pineapple Jalapeño x2; Mango Habanero x1; Classic Red Hot Sauce x1,35.96,,,,,,Unattributed
+ORD-360DA279,2026-10-12T09:00:00+00:00,Demo customer 082,,Smoky Chipotle x1; Classic Red Hot Sauce x1,22.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-F1965BA8,2026-11-08T11:45:00+00:00,Demo customer 083,,Ghost Pepper x1,16.98,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-D433D1A9,2026-10-11T11:45:00+00:00,Demo customer 084,,Roasted Garlic x2,24.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-E66A3C23,2026-10-20T10:00:00+00:00,Demo customer 085,,Ghost Pepper x1; Smoky Chipotle x1; Mango Habanero x1,32.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-DD72CCF1,2026-10-21T15:00:00+00:00,Demo customer 086,,Pineapple Jalapeño x1,15.48,,,,,,Unattributed
+ORD-515CE8F1,2026-11-04T19:15:00+00:00,Demo customer 087,,Roasted Garlic x1,14.98,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-E9C4D23B,2026-11-08T20:45:00+00:00,Demo customer 088,,Roasted Garlic x1,14.98,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-DDB8608F,2026-11-03T14:00:00+00:00,Demo customer 089,,Smoky Chipotle x1; Pineapple Jalapeño x2; Roasted Garlic x1,41.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-DFF816DD,2026-11-13T14:15:00+00:00,Demo customer 090,,Smoky Chipotle x1; Pineapple Jalapeño x1; Roasted Garlic x1,29.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-6F133268,2026-10-04T09:30:00+00:00,Demo customer 091,,Pineapple Jalapeño x1; Smoky Chipotle x1; Roasted Garlic x2,39.96,,,,,,Unattributed
+ORD-84EC2C11,2026-10-16T14:45:00+00:00,Demo customer 092,,Roasted Garlic x2,24.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-5F253B24,2026-10-18T21:45:00+00:00,Demo customer 093,,Mango Habanero x1; Smoky Chipotle x1,23.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-4687B825,2026-10-14T13:30:00+00:00,Demo customer 094,,Classic Red Hot Sauce x2,22.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-116643B4,2026-09-27T15:45:00+00:00,Demo customer 095,,Ghost Pepper x2; Roasted Garlic x1; Pineapple Jalapeño x1,47.96,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-54D2C734,2026-10-18T13:45:00+00:00,Demo customer 096,,Classic Red Hot Sauce x1; Mango Habanero x1; Pineapple Jalapeño x1,31.47,,,,,,Unattributed
+ORD-CE5B0FD2,2026-10-14T14:00:00+00:00,Demo customer 097,,Roasted Garlic x3; Mango Habanero x1,43.96,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-41099876,2026-10-23T09:00:00+00:00,Demo customer 098,,Classic Red Hot Sauce x1; Mango Habanero x1,26.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-21BB711F,2026-10-17T16:30:00+00:00,Demo customer 099,,Mango Habanero x1; Classic Red Hot Sauce x1,22.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-CBF3D8A7,2026-09-28T16:30:00+00:00,Demo customer 100,,Roasted Garlic x1,14.98,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-BD19D767,2026-11-06T14:30:00+00:00,Demo customer 101,,Smoky Chipotle x1; Roasted Garlic x1,24.97,,,,,,Unattributed
+ORD-7B9FCC18,2026-10-20T13:15:00+00:00,Demo customer 102,,Mango Habanero x1; Ghost Pepper x1; Classic Red Hot Sauce x2,35.96,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-060F222D,2026-09-28T17:30:00+00:00,Demo customer 103,,Ghost Pepper x1; Pineapple Jalapeño x1; Mango Habanero x1,32.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-45AD33BE,2026-11-18T17:00:00+00:00,Demo customer 104,,Smoky Chipotle x1; Classic Red Hot Sauce x1,22.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-AC669307,2026-10-01T20:30:00+00:00,Demo customer 105,,Smoky Chipotle x1; Mango Habanero x1; Ghost Pepper x1,35.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-3DA447EF,2026-10-06T18:45:00+00:00,Demo customer 106,,Roasted Garlic x1,14.98,,,,,,Unattributed
+ORD-9DDAD576,2026-10-07T13:45:00+00:00,Demo customer 107,,Pineapple Jalapeño x1; Smoky Chipotle x1,23.97,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-9BAD3DCA,2026-09-25T13:45:00+00:00,Demo customer 108,,Roasted Garlic x1; Ghost Pepper x2,35.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-64C092F4,2026-11-09T16:30:00+00:00,Demo customer 109,,Pineapple Jalapeño x1; Ghost Pepper x1; Smoky Chipotle x1,28.47,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-24CD4951,2026-10-08T09:15:00+00:00,Demo customer 110,,Pineapple Jalapeño x2; Smoky Chipotle x2,41.96,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-93FB9CEE,2026-11-12T17:45:00+00:00,Demo customer 111,,Classic Red Hot Sauce x1,13.98,,,,,,Unattributed
+ORD-423F82B7,2026-11-16T12:00:00+00:00,Demo customer 112,,Ghost Pepper x1,16.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-D56C8C84,2026-10-06T10:00:00+00:00,Demo customer 113,,Pineapple Jalapeño x1; Smoky Chipotle x1,23.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-F2541B2D,2026-11-12T09:30:00+00:00,Demo customer 114,,Pineapple Jalapeño x1; Classic Red Hot Sauce x1,22.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-C0DFD200,2026-10-20T16:15:00+00:00,Demo customer 115,,Mango Habanero x2,26.97,HOTDD787C,CMP-HV-IN01,influencer,influencer,creator_heat_challenge,Matched
+ORD-BC07F99E,2026-10-06T18:15:00+00:00,Demo customer 116,,Roasted Garlic x1; Pineapple Jalapeño x1,25.97,,,,,,Unattributed
+ORD-A24F487A,2026-11-11T17:30:00+00:00,Demo customer 117,,Mango Habanero x1,15.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-8014E5E1,2026-11-11T20:15:00+00:00,Demo customer 118,,Mango Habanero x1,15.98,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-206C9C83,2026-11-10T16:30:00+00:00,Demo customer 119,,Pineapple Jalapeño x2; Ghost Pepper x1,35.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-7176421E,2026-10-22T13:45:00+00:00,Demo customer 120,,Roasted Garlic x1; Ghost Pepper x1,28.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-DCDC6199,2026-11-02T15:45:00+00:00,Demo customer 121,,Mango Habanero x1,15.98,,,,,,Unattributed
+ORD-2E093B9B,2026-09-27T21:45:00+00:00,Demo customer 122,,Pineapple Jalapeño x1,15.48,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-FE8DB420,2026-10-02T20:30:00+00:00,Demo customer 123,,Roasted Garlic x1; Smoky Chipotle x1,23.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-279C4382,2026-11-16T11:30:00+00:00,Demo customer 124,,Roasted Garlic x1; Ghost Pepper x1; Classic Red Hot Sauce x1,26.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-002DB9DB,2026-11-04T15:15:00+00:00,Demo customer 125,,Mango Habanero x1; Pineapple Jalapeño x1,25.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-29E6103B,2026-11-10T09:15:00+00:00,Demo customer 126,,Mango Habanero x2,26.97,,,,,,Unattributed
+ORD-23C943B7,2026-10-14T11:45:00+00:00,Demo customer 127,,Classic Red Hot Sauce x1; Mango Habanero x1; Smoky Chipotle x1,28.47,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-C9A79EA7,2026-10-06T16:45:00+00:00,Demo customer 128,,Classic Red Hot Sauce x1,13.98,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-510E4F45,2026-10-23T21:00:00+00:00,Demo customer 129,,Classic Red Hot Sauce x1,13.98,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-362034D3,2026-10-18T16:30:00+00:00,Demo customer 130,,Ghost Pepper x2; Mango Habanero x1; Smoky Chipotle x1,37.96,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-58177D73,2026-09-30T14:30:00+00:00,Demo customer 131,,Classic Red Hot Sauce x1,13.98,,,,,,Unattributed
+ORD-2F59B712,2026-11-02T17:45:00+00:00,Demo customer 132,,Smoky Chipotle x1; Mango Habanero x1; Pineapple Jalapeño x1,31.47,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-94B62D16,2026-11-03T13:15:00+00:00,Demo customer 133,,Smoky Chipotle x3,28.47,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-876B8B18,2026-09-25T10:30:00+00:00,Demo customer 134,,Classic Red Hot Sauce x1; Pineapple Jalapeño x1,25.97,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-6F88D80A,2026-11-08T17:15:00+00:00,Demo customer 135,,Classic Red Hot Sauce x1,13.98,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-B0BE5500,2026-10-10T11:15:00+00:00,Demo customer 136,,Smoky Chipotle x1,14.48,,,,,,Unattributed
+ORD-FC3C4BBD,2026-10-20T13:30:00+00:00,Demo customer 137,,Classic Red Hot Sauce x1; Mango Habanero x1,26.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-675C88EF,2026-09-27T10:00:00+00:00,Demo customer 138,,Mango Habanero x1,15.98,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-85319C66,2026-11-05T09:45:00+00:00,Demo customer 139,,Mango Habanero x2; Ghost Pepper x1; Smoky Chipotle x1,37.96,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-61F2F5E3,2026-09-28T12:30:00+00:00,Demo customer 140,,Pineapple Jalapeño x1; Mango Habanero x1; Roasted Garlic x1,29.97,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-2B3CB6BC,2026-10-09T19:45:00+00:00,Demo customer 141,,Ghost Pepper x1,16.98,,,,,,Unattributed
+ORD-6564B565,2026-10-18T12:15:00+00:00,Demo customer 142,,Roasted Garlic x1,14.98,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-8ACB291D,2026-10-29T20:30:00+00:00,Demo customer 143,,Roasted Garlic x1; Ghost Pepper x1,28.97,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-972CBE52,2026-11-17T10:00:00+00:00,Demo customer 144,,Ghost Pepper x1,16.98,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-1F5F7B5A,2026-11-13T15:45:00+00:00,Demo customer 145,,Classic Red Hot Sauce x1,13.98,HOT40198B,CMP-HV-PS01,paid_social,paid_social,fall_flavor_launch,Matched
+ORD-DA26DC6E,2026-10-19T13:30:00+00:00,Demo customer 146,,Ghost Pepper x1; Pineapple Jalapeño x1,25.97,,,,,,Unattributed
+ORD-48A5740A,2026-10-09T15:45:00+00:00,Demo customer 147,,Mango Habanero x1; Pineapple Jalapeño x1,25.97,HOT40A09A,CMP-HV-FM01,farmers_market,qr,st_louis_market_tour,Matched
+ORD-F7A032C7,2026-10-08T14:30:00+00:00,Demo customer 148,,Ghost Pepper x1; Roasted Garlic x1,24.97,HOT2FA584,CMP-HV-PP01,popup_event,qr,downtown_heat_popup,Matched
+ORD-863E62B2,2026-11-16T16:30:00+00:00,Demo customer 149,,Ghost Pepper x2; Roasted Garlic x1,35.97,HOT9303C5,CMP-HV-PS02,paid_social,paid_social,holiday_gift_bundle,Matched
+ORD-1EF94F7F,2026-10-23T10:45:00+00:00,Demo customer 150,,Mango Habanero x1,15.98,HOT5576A5,CMP-HV-IN02,influencer,influencer,recipe_creator_collab,Matched
+ORD-985C583BC32D,2026-11-25T21:46:01.123534+00:00,Demo customer 151,,Roasted Garlic x1,9.49,,,,,,Pending
+ORD-2A938F917EB1,2026-11-25T23:17:05.707526+00:00,Demo customer 152,,Mango Habanero x1,10.99,,,,,,Pending
+ORD-018932E66694,2026-11-25T23:26:18.105192+00:00,Demo customer 153,,Mango Habanero x1,10.99,,,,,,Pending
+ORD-7D306F4F74E6,2026-11-25T23:26:54.513602+00:00,Demo customer 154,,Pineapple Jalapeño x1,10.49,,,,,,Pending
+ORD-D522CFB950CB,2026-11-25T23:49:14.997062+00:00,Demo customer 155,,Mango Habanero x1,10.99,,,,,,Pending
+ORD-FDD08F47B9AE,2026-11-26T01:19:25.751966+00:00,Demo customer 156,,Mango Habanero x1,10.99,,,,,,Pending
+ORD-F4F44249ED8C,2026-11-26T18:44:52.088487+00:00,Demo customer 157,,Pineapple Jalapeño x1,10.49,,,,,,Pending
+ORD-2266C29CE4B4,2026-11-26T18:58:04.116122+00:00,Demo customer 158,,Roasted Garlic x1,9.49,,,,,,Pending
+ORD-4F97F61ED67A,2026-11-27T06:26:18.194369+00:00,Demo customer 159,,Roasted Garlic x1,9.49,,,,,,Pending
+ORD-0785D9253F67,2026-11-27T06:30:32.920657+00:00,Demo customer 160,,Mango Habanero x1,10.99,,,,,,Pending
+ORD-AFFE84ACF987,2026-11-27T06:30:58.729905+00:00,Demo customer 161,,Mango Habanero x1,10.99,,,,,,Pending

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="132" viewBox="0 0 300 132" role="img" aria-label="HotVile Hot Sauce Co.">
+  <g fill="none" stroke="#B93618" stroke-width="2.2" stroke-linecap="round">
+    <path d="M116 25 103 16M184 25l13-9M105 34H87M195 34h18M121 18l-4-11M179 18l4-11"/>
+  </g>
+  <path fill="#C73D1A" fill-rule="evenodd" d="M150 5 C146 13 138 20 138 29 C138 39 143 46 151 47 C160 47 166 40 166 30 C166 22 161 16 157 9 C156 16 153 21 150 24 C152 17 152 11 150 5 Z M151 42 C146 39 145 34 148 30 C150 27 153 24 153 20 C159 27 161 33 158 38 C157 41 154 43 151 42 Z"/>
+  <text x="150" y="94" text-anchor="middle" fill="#B93618" font-family="Georgia,serif" font-size="45" font-weight="700" letter-spacing="1">HOTVILE</text>
+  <path d="M82 104h136" fill="none" stroke="#B93618" stroke-width="2"/>
+  <text x="150" y="120" text-anchor="middle" fill="#B93618" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="4">HOT SAUCE CO.</text>
+</svg>
