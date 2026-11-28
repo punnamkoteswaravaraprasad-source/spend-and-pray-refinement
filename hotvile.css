@@ -9,7 +9,7 @@
 .stApp:has(.workspace-marker) [data-testid="stSidebarContent"] {padding:0!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-current="page"],.stApp:has(.workspace-marker) [data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-current="true"] {background:#DCECE2!important;border-color:#C5DFD0!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] button p {font-size:.9rem!important;}
-.stApp:has(.workspace-marker) [data-testid="stSidebar"] .hotvile-logo {width:188px;margin:.5rem 0 1.2rem;}
+.stApp:has(.workspace-marker) [data-testid="stSidebar"] .hotvile-logo {box-sizing:border-box;width:188px;margin:.5rem 0 1.2rem;padding:9px 12px;background:#FFF7EC;border:1px solid #EDCBB4;border-radius:10px;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] p,.stApp:has(.workspace-marker) [data-testid="stSidebar"] span,.stApp:has(.workspace-marker) [data-testid="stSidebar"] a {color:#344E43!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] hr {border-color:#DBE4D9!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] a[aria-current="page"],.stApp:has(.workspace-marker) [data-testid="stSidebar"] a[aria-current="true"] {background:#DCECE2!important;border-color:#C5DFD0!important;}
