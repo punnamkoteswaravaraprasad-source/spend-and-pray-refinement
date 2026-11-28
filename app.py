@@ -70,7 +70,6 @@ else:
             st.page_link(pages[2],label="Create Campaign",icon=":material/campaign:")
             st.page_link(pages[1],label="Marketing Dashboard",icon=":material/bar_chart:")
             st.divider()
-            st.markdown('<div class="sidebar-role">Business Owner</div>',unsafe_allow_html=True)
             if st.button("Customer Experience",width="stretch"):
                 st.session_state.user_role="Customer"
                 st.session_state.campaign_tracking={}
