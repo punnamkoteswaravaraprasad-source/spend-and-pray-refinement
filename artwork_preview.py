@@ -8,7 +8,8 @@ def artwork_css():
     .stApp.stApp.stApp [data-testid="stMain"] {{
       background: transparent !important;
     }}
-    /* Use the same cream overlay in the storefront and owner workspace. */
+    /* Use the same cream overlay on the cover, storefront, and owner workspace. */
+    .stApp.stApp.stApp:has(.hotvile-landing-marker),
     .stApp.stApp.stApp:has(.storefront-shell),
     .stApp.stApp.stApp:has(.workspace-marker) {{
       background: linear-gradient(rgba(255, 248, 235, .76), rgba(255, 248, 235, .80)),
