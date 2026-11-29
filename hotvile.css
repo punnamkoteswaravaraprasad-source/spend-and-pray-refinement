@@ -82,6 +82,7 @@
 .stApp:has(.storefront-shell) .sauce-card-copy {padding:.35rem 0!important;}
 .stApp:has(.storefront-shell) [class*="st-key-sauce_card_"] button {margin-top:.5rem;}
 .stApp:has(.storefront-shell) :is(#sauce-collection, #your-bag) {scroll-margin-top:4.5rem;}
+.stApp:has(.storefront-shell) :is([data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"]) {display:none!important;}
 .stApp:has(.storefront-shell) .order-summary-card,.stApp:has(.storefront-shell) [class*="st-key-cart_item_"] {border-color:#E0E6DE!important;box-shadow:none!important;border-radius:12px!important;}
 .matching-legend > div {color:#426052;}
 @media(min-width:1250px) {.st-key-analytics_tiles [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(5,minmax(0,1fr))!important;}}
