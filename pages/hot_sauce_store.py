@@ -527,8 +527,8 @@ st.markdown(f'''<div class="storefront-shell">
 # ---------------------------------------------------------
 # PRODUCT COLLECTION
 # ---------------------------------------------------------
-st.markdown('<div id="sauce-collection" class="section-kicker">The lineup</div>', unsafe_allow_html=True)
-st.markdown('<div class="section-heading">Find your heat</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-kicker">The lineup</div>', unsafe_allow_html=True)
+st.markdown('<div id="sauce-collection" class="section-heading">Find your heat</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="section-copy">Six signature sauces. Find the flavor and heat that fit your table.</div>',
     unsafe_allow_html=True,
@@ -613,8 +613,8 @@ for row_start in range(0, len(visible_products), 3):
 # ---------------------------------------------------------
 # INTERACTIVE CART + PREMIUM DEMO CHECKOUT
 # ---------------------------------------------------------
-st.markdown('<div id="your-bag" class="section-kicker">Your selections</div>', unsafe_allow_html=True)
-st.markdown('<div class="section-heading">Your cart.</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-kicker">Your selections</div>', unsafe_allow_html=True)
+st.markdown('<div id="your-bag" class="section-heading">Your cart.</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="section-copy">A few good choices. Review your sauces before placing your order.</div>',
     unsafe_allow_html=True,
