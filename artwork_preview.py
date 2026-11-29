@@ -8,11 +8,9 @@ def artwork_css():
     .stApp.stApp.stApp [data-testid="stMain"] {{
       background: transparent !important;
     }}
-    /* Business Owner workspace: gently dim the artwork so dashboard content
-       has better contrast without changing the customer storefront or landing page. */
+    /* Use the same cream overlay in the storefront and owner workspace. */
+    .stApp.stApp.stApp:has(.storefront-shell),
     .stApp.stApp.stApp:has(.workspace-marker) {{
-      /* Soft cream wash keeps the artwork visible but prevents it from
-         overpowering the Business Owner workspace, matching the reference. */
       background: linear-gradient(rgba(255, 248, 235, .76), rgba(255, 248, 235, .80)),
                   url('app/static/storefront-background.png') center top / cover fixed no-repeat #FFF4E8 !important;
     }}
