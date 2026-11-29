@@ -4,7 +4,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import csv
 
-from attribution_engine import process_orders
+from live_data import load_feedback_context
 
 from pathlib import Path
 from collections import Counter
@@ -42,6 +42,14 @@ SOURCE_MAPPING = {
     "Returning Customer": "Returning Customer",
     "Other": "Other",
     "I don't remember": "Unknown",
+    "Instagram": "Paid Social",
+    "Facebook": "Paid Social",
+    "Influencer": "Influencers",
+    "Farmers Market": "Farmers Markets",
+    "Word of Mouth": "Word of Mouth",
+    "Direct Search": "Online Search",
+    "Other Website": "Other",
+    "Unclassifiable": "Unknown",
     "": "Unknown"
 }
 
@@ -509,17 +517,11 @@ def display_feedback_dashboard(order_ids=None):
     st.header("Customer satisfaction")
 
     try:
-        orders = read_csv_file(ORDERS_FILE)
-        processed_orders, _ = process_orders()
-        status_by_order_id = {
-            row.get("order_id"): row.get("status", "Needs Review")
-            for row in processed_orders if row.get("order_id")
-        }
-        for order in orders:
-            order["match_status"] = status_by_order_id.get(order.get("order_id"), "Needs Review")
-        feedback = read_csv_file(FEEDBACK_FILE)
-    except (OSError, csv.Error, UnicodeError):
-        st.error("Unable to read customer feedback data.")
+        # Baseline response counts/sources come from the supplied research workbook.
+        # Only feedback submitted after the original demo snapshot is appended.
+        orders, feedback = load_feedback_context()
+    except (OSError, csv.Error, UnicodeError, ValueError, KeyError) as error:
+        st.error(f"Unable to read customer feedback data: {error}")
         return
 
     if order_ids is not None:
@@ -545,23 +547,27 @@ def display_feedback_dashboard(order_ids=None):
     left, right = st.columns([1.1, 1])
     with left:
         st.subheader("Rating distribution")
-        rating_frame = [
-            {"Rating": f"{rating} stars", "Responses": ratings.get(rating, 0)}
-            for rating in range(5, 0, -1)
-        ]
-        fig = px.bar(
-            rating_frame, x="Responses", y="Rating", orientation="h",
-            text="Responses", color="Rating",
-            color_discrete_sequence=["#A92E2E", "#C84A32", "#D65A31", "#E6A04B", "#EADFD5"]
-        )
-        fig.update_layout(
-            template="plotly_white", paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-            font=dict(color="#2D211D", size=15), showlegend=False,
-            margin=dict(l=10, r=15, t=10, b=10), height=280,
-            xaxis_title="Number of responses", yaxis_title=None
-        )
-        fig.update_traces(textposition="outside", cliponaxis=False)
-        st.plotly_chart(fig, width="stretch")
+        if rated_total:
+            rating_frame = [
+                {"Rating": f"{rating} stars", "Responses": ratings.get(rating, 0)}
+                for rating in range(5, 0, -1)
+            ]
+            fig = px.bar(
+                rating_frame, x="Responses", y="Rating", orientation="h",
+                text="Responses", color="Rating",
+                color_discrete_sequence=["#A92E2E", "#C84A32", "#D65A31", "#E6A04B", "#EADFD5"]
+            )
+            fig.update_layout(
+                template="plotly_white", paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
+                font=dict(color="#2D211D", size=15), showlegend=False,
+                margin=dict(l=10, r=15, t=10, b=10), height=280,
+                xaxis_title="Number of rated responses", yaxis_title=None
+            )
+            fig.update_traces(textposition="outside", cliponaxis=False)
+            st.plotly_chart(fig, width="stretch")
+            st.caption("Star ratings reflect feedback submitted through the live app. Historical workbook responses contain source/status fields, not star ratings.")
+        else:
+            st.info("No live star ratings have been submitted yet. Historical survey responses are included in the response and source totals.")
 
     with right:
         st.subheader("How customers found HotVile")

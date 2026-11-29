@@ -12,6 +12,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from attribution_engine import calculate_kpis
+from live_data import load_new_orders, load_app_campaigns
 from dashboard_charts import revenue_chart
 from reporting import amount
 from workspace_ui import (
@@ -20,16 +21,18 @@ from workspace_ui import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATASET_FILE = BASE_DIR / "data" / "Spend_and_Pray_Dataset_2_2026_FEEDBACK_UPDATED.xlsx"
+DATASET_FILE = BASE_DIR / "data" / "Spend_and_Pray_Dataset_2_2026_REALISTIC_FINAL.xlsx"
 KNOWN_SOURCE_CONFIDENCE = {"Verified Campaign", "Self-Reported Source"}
 SURVEY_SOURCE_GROUPS = {
     "Instagram": "Paid Social",
     "Facebook": "Paid Social",
+    "Organic Social": "Organic Social",
     "Influencer": "Influencer",
     "Farmers Market": "Farmers Market",
     "Word of Mouth": "Word of Mouth",
     "Direct Search": "Direct Search",
     "Other Website": "Other Website",
+    "Pop-up Event": "Pop-up",
 }
 
 
@@ -171,10 +174,12 @@ workspace_header(
     "",
     "HOTVILE",
 )
+if st.button("Refresh dashboard data", key="refresh_marketing_dashboard"):
+    st.rerun()
 
 if not DATASET_FILE.exists():
     st.error(
-        "Place Spend_and_Pray_Dataset_2_2026_FEEDBACK_UPDATED.xlsx "
+        "Place Spend_and_Pray_Dataset_2_2026_REALISTIC_FINAL.xlsx "
         "in the project's data folder to load this dashboard."
     )
     st.stop()
@@ -215,6 +220,23 @@ def campaign_group(campaign):
 for campaign in campaigns:
     campaign["campaign_group"] = campaign_group(campaign)
 
+# Include campaigns created in the app so newly placed orders can be filtered
+# and reported against their actual campaign. Existing research campaigns remain intact.
+existing_campaign_ids = {row["campaign_id"] for row in campaigns}
+for app_campaign in load_app_campaigns():
+    app_campaign_id = (app_campaign.get("campaign_id") or "").strip()
+    if not app_campaign_id or app_campaign_id in existing_campaign_ids:
+        continue
+    app_row = {
+        "campaign_id": app_campaign_id,
+        "campaign_name": app_campaign.get("campaign_name", "Unnamed"),
+        "channel": app_campaign.get("channel", "Unknown"),
+        "budget": number(app_campaign.get("budget")),
+    }
+    app_row["campaign_group"] = campaign_group(app_row)
+    campaigns.append(app_row)
+    existing_campaign_ids.add(app_campaign_id)
+
 campaign_by_id = {row["campaign_id"]: row for row in campaigns}
 
 results = []
@@ -250,6 +272,16 @@ frame = pd.DataFrame(
     ],
 )
 frame["order_date"] = pd.to_datetime(frame["order_date"], errors="coerce", utc=True)
+
+# Append only orders created after the original demo CSV snapshot. The 1,224
+# historical research orders remain the baseline and are never rewritten.
+new_order_rows = load_new_orders(set(frame["order_id"].astype(str)))
+if new_order_rows:
+    live_frame = pd.DataFrame(new_order_rows)
+    live_frame = live_frame.reindex(columns=frame.columns)
+    live_frame["order_date"] = pd.to_datetime(live_frame["order_date"], errors="coerce", utc=True)
+    frame = pd.concat([frame, live_frame], ignore_index=True)
+
 channel_groups = sorted({campaign["campaign_group"] for campaign in campaigns})
 valid_dates = frame["order_date"].dropna()
 min_date, max_date = (
@@ -594,3 +626,4 @@ with right:
     ], "analytics_revenue_split")
 
 apply_workspace()
+

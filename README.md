@@ -8,9 +8,11 @@ Install `requirements.txt`, then run `streamlit run app.py`.
 
 ## Connected data
 
-The supplied baseline contains 6 campaigns, 150 fictional orders and 65 fictional feedback responses. Every screen uses `data/campaigns.csv` and `data/demo_orders.csv`; feedback is joined using order ID. New demonstration orders are appended to that dataset. These records do not represent real business results. Use fictional names and emails in the public demo.
+`data/Spend_and_Pray_Dataset_2_2026_REALISTIC_FINAL.xlsx` is the authoritative historical research dataset. The dashboard starts with its 1,224 `FACT_ORDER` records and 490 historical survey responses. The workbook is read-only in the application.
 
-The optional sample-scope engine API is retained for compatibility and covered by tests; legacy sample files are not added to the visible dashboard or matching page.
+The original `data/demo_orders.csv` and `data/customer_feedback.csv` files are preserved. Their pre-existing illustrative rows are snapshotted in `data/legacy_demo_ids.json` and excluded from the research dashboard so they are not added to the 1,224-order baseline. Orders and feedback submitted after this integration are picked up from those same CSV files and added to the dashboard on refresh. New order matching uses campaigns saved in `data/campaigns.csv`; campaign records from the research workbook remain available for historical reporting.
+
+Historical survey responses in the workbook include source/status information but do not contain star ratings or written comments. Therefore the total response count and source charts include the 490 historical responses plus new live feedback, while rating averages and written reviews reflect only actual app feedback that contains those fields.
 
 ## Interaction update
 

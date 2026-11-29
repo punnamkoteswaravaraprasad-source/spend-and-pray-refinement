@@ -4,7 +4,7 @@
 .stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp button,.stApp input,.stApp select {font-family:Arial,sans-serif;}
 .stApp h1,.stApp h2,.stApp h3 {color:#064E46!important;}
 .hotvile-logo,.shop-nav .hotvile-logo {width:190px;max-width:100%;height:auto;border-radius:0;filter:none;margin:0;}
-.stApp:has(.workspace-marker) [data-testid="stSidebar"] {background:#F3F5EE!important;border-right:1px solid #DFE5DC!important;min-width:230px!important;max-width:230px!important;width:230px!important;}
+.stApp:has(.workspace-marker) [data-testid="stSidebar"] {background:#F3F5EE!important;border-right:1px solid #DFE5DC!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebarUserContent"] {padding:1.1rem .9rem!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebarContent"] {padding:0!important;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-current="page"],.stApp:has(.workspace-marker) [data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-current="true"] {background:#DCECE2!important;border-color:#C5DFD0!important;}
@@ -87,7 +87,7 @@
 @media(min-width:761px) and (max-width:1249px) {.st-key-analytics_tiles [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
 @media(max-width:760px) {
  .stApp:has(.workspace-marker) .block-container,.stApp:has(.hotvile-landing-marker) .block-container,.stApp:has(.storefront-shell) .block-container {padding:1rem 1rem 3rem!important;}
- .stApp:has(.workspace-marker) [data-testid="stSidebar"] {min-width:220px!important;max-width:220px!important;width:220px!important;}
+ .stApp:has(.workspace-marker) [data-testid="stSidebar"] {}
  .hotvile-logo,.shop-nav .hotvile-logo {width:145px;}
  .shop-nav {gap:.8rem;}.shop-nav > div:last-child {gap:.8rem;}.shop-nav a {font-size:.75rem;}
  .shop-hero {grid-template-columns:1fr;min-height:0;}.shop-hero-copy {padding:1.6rem;}
@@ -137,3 +137,16 @@
 .stApp:has(.storefront-shell) .product-name {color:#3A251D!important;}
 .stApp:has(.storefront-shell) .product-price {color:#B93618!important;}
 .stApp:has(.storefront-shell) .heat-pill {background:#FBE4D0!important;color:#842B17!important;border-color:#EBC7A8!important;}
+
+
+/* Responsive owner workspace.
+   Let Streamlit manage sidebar and main-column sizing. Forcing stMain/sidebar
+   widths can collapse page content in newer Streamlit builds. Only remove the
+   content max-width cap so the workspace uses all available width. */
+.stApp:has(.workspace-marker) [data-testid="stMain"] .block-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}

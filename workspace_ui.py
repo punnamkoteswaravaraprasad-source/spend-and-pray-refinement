@@ -38,6 +38,8 @@ def apply_workspace():
     css=Path(__file__).with_name('workspace.css').read_text(encoding='utf-8')
     css += '\n' + Path(__file__).with_name('brand.css').read_text(encoding='utf-8')
     css += '\n' + Path(__file__).with_name('hotvile.css').read_text(encoding='utf-8')
+    # Apply the owner-view background overlay last so page styles cannot override it.
+    css += '\n' + artwork_css()
     st.markdown(f'<style>{css}</style>',unsafe_allow_html=True)
 
 def chart_style(fig, title=None, currency=False, height=330):
