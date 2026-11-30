@@ -19,6 +19,4 @@ for column,(number,title,description,path,label,icon) in zip(columns,steps):
             if path:
                 st.page_link(path,label=label,icon=icon)
 
-with st.expander('About these metrics'):
-    st.write('Attribution indicates association, not causation. Planned budget is not actual advertising spend or profit.')
 apply_workspace()

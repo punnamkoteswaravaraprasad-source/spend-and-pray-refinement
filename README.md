@@ -2,6 +2,10 @@
 
 Independent HotVile classroom demo, based on the supplied professor-feedback ZIP. The original prototype repository is unchanged.
 
+## Prototype scope
+
+HotVile is a classroom demonstration. Production authentication and role-based access control are future enhancements.
+
 ## Run locally
 
 Install `requirements.txt`, then run `streamlit run app.py`.

@@ -9,7 +9,10 @@ from campaign_links import campaign_link
 from urllib.parse import urlsplit
 from data_store import append_unique
 from reporting import amount
+from campaign_catalog import APP_GENERATED, HISTORICAL, campaign_group
+from live_data import DATASET_FILE
 
+import pandas as pd
 import qrcode
 import streamlit as st
 
@@ -67,11 +70,16 @@ def load_campaigns():
     if not CAMPAIGNS_FILE.exists():
         return []
     with open(CAMPAIGNS_FILE, "r", newline="", encoding="utf-8-sig") as file:
-        return list(csv.DictReader(file))
+        campaigns_by_id = {}
+        for campaign in csv.DictReader(file):
+            campaign_id = (campaign.get("campaign_id") or "").strip()
+            if campaign_id:
+                campaigns_by_id.setdefault(campaign_id, campaign)
+        return list(campaigns_by_id.values())
 
 
 def save_campaign(campaign):
-    append_unique(CAMPAIGNS_FILE, CAMPAIGN_FIELDS, campaign, 'campaign_id')
+    return append_unique(CAMPAIGNS_FILE, CAMPAIGN_FIELDS, campaign, 'campaign_id')
 
 
 
@@ -100,6 +108,18 @@ def campaign_status(campaign):
 
 
 campaigns = load_campaigns()
+try:
+    historical_campaigns = pd.read_excel(
+        DATASET_FILE, sheet_name="CAMPAIGN_BUDGET_REFERENCE",
+        usecols=["Campaign_ID", "Campaign_Name", "Channel", "Planned_Budget"],
+        engine="openpyxl",
+    ).dropna(subset=["Campaign_ID"]).drop_duplicates(subset=["Campaign_ID"])
+except (OSError, ValueError, ImportError):
+    historical_campaigns = None
+historical_records = [] if historical_campaigns is None else historical_campaigns.to_dict("records")
+historical_ids = {str(row["Campaign_ID"]).strip() for row in historical_records}
+campaigns = [c for c in campaigns if c["campaign_id"].strip() not in historical_ids]
+historical_count = f"{len(historical_campaigns):,}" if historical_campaigns is not None else "Unavailable"
 total_budget = 0.0
 for saved_campaign in campaigns:
     try:
@@ -115,21 +135,24 @@ active_campaigns = sum(
 workspace_header('Create Campaign', 'Plan a campaign, then share a trackable link, promo code, or QR code.', 'CAMPAIGN MANAGEMENT')
 
 
-section_label("Campaign portfolio")
 st.markdown(
     f"""
     <div class="campaign-portfolio-grid">
       <div class="campaign-portfolio-card">
-        <div class="campaign-portfolio-label">Saved Campaigns</div>
+        <div class="campaign-portfolio-label">Saved App Campaigns</div>
         <div class="campaign-portfolio-value">{len(campaigns)}</div>
       </div>
       <div class="campaign-portfolio-card">
-        <div class="campaign-portfolio-label">Active Campaigns</div>
+        <div class="campaign-portfolio-label">Active App Campaigns</div>
         <div class="campaign-portfolio-value">{active_campaigns}</div>
       </div>
       <div class="campaign-portfolio-card">
-        <div class="campaign-portfolio-label">Total Planned Budget</div>
+        <div class="campaign-portfolio-label">App Planned Budget</div>
         <div class="campaign-portfolio-value">${total_budget:,.2f}</div>
+      </div>
+      <div class="campaign-portfolio-card">
+        <div class="campaign-portfolio-label">Historical / Simulated Campaigns</div>
+        <div class="campaign-portfolio-value">{historical_count}</div>
       </div>
     </div>
     """,
@@ -138,26 +161,43 @@ st.markdown(
 
 active_app_url = configured_app_url()
 current_host = urlsplit(active_app_url).hostname
-if current_host in ('127.0.0.1', 'localhost', '::1'):
-    with st.expander("Sharing from a local preview"):
-        st.write("These links open on this computer. Use the deployed website to generate links that other people can open.")
 
 
-create_tab, saved_tab = st.tabs(["Create Campaign", "Saved Campaigns"])
+create_tab, saved_tab, historical_tab = st.tabs(["Create Campaign", "Saved Campaigns", "Historical / Simulated Campaigns"])
 
 with create_tab:
     st.markdown("### Campaign details")
 
-    with st.form("create_campaign_form"):
+    templates = {
+        f'{APP_GENERATED} | {c["campaign_name"]} ({c["campaign_id"]})': c
+        for c in campaigns
+    }
+    templates.update({
+        f'{HISTORICAL} | {row["Campaign_Name"]} ({row["Campaign_ID"]})': {
+            "campaign_id": row["Campaign_ID"],
+            "campaign_name": row["Campaign_Name"],
+            "channel": row["Channel"],
+            "budget": row["Planned_Budget"],
+        }
+        for row in historical_records
+    })
+    choice = st.selectbox("Base this campaign on", ["Start from scratch", *sorted(templates)])
+    template = templates.get(choice)
+    channels = list(CHANNEL_DETAILS)
+    template_channel = campaign_group(template) if template else channels[0]
+    channel_index = channels.index(template_channel) if template_channel in channels else None
+
+    with st.form(f"create_campaign_form_{choice}"):
             campaign_name = st.text_input(
                 "Campaign Name",
+                value=f'{template["campaign_name"]} (new campaign)' if template else "",
                 placeholder="Fall Farmers Market Promotion",
             )
             channel = st.selectbox(
                 "Marketing Channel",
-                list(CHANNEL_DETAILS.keys()),
+                channels,
+                index=channel_index,
             )
-            icon, channel_description = CHANNEL_DETAILS[channel]
 
             date_col1, date_col2 = st.columns(2)
             with date_col1:
@@ -168,7 +208,7 @@ with create_tab:
             budget = st.number_input(
                 "Planned Campaign Budget ($)",
                 min_value=0.0,
-                value=50.0,
+                value=max(0.0, amount(template["budget"])) if template else 50.0,
                 step=10.0,
                 help="Enter the planned or allocated budget. This is not confirmed advertising expenditure.",
             )
@@ -182,6 +222,8 @@ with create_tab:
     if create_button:
         if not campaign_name.strip():
             st.error("Enter a campaign name.")
+        elif not channel:
+            st.error("Choose a marketing channel.")
         elif any((c.get('campaign_name') or '').strip().casefold() == campaign_name.strip().casefold()
                  and c.get('channel') == channel and c.get('start_date') == str(start_date)
                  and c.get('end_date') == str(end_date) and amount(c.get('budget')) == budget
@@ -190,7 +232,10 @@ with create_tab:
         elif end_date < start_date:
             st.error("The end date cannot be before the start date.")
         else:
-            campaign_id = "CMP-" + uuid.uuid4().hex[:8].upper()
+            used_ids = historical_ids | {c["campaign_id"].strip() for c in campaigns}
+            campaign_id = "CMP-" + uuid.uuid4().hex.upper()
+            while campaign_id in used_ids:
+                campaign_id = "CMP-" + uuid.uuid4().hex.upper()
             source_mapping = {
                 "Paid Social": "paid_social",
                 "Influencer": "influencer",
@@ -206,7 +251,10 @@ with create_tab:
             utm_source = source_mapping[channel]
             utm_medium = medium_mapping[channel]
             utm_campaign = "_".join(campaign_name.strip().lower().split())
-            promo_code = "HOT" + uuid.uuid4().hex[:6].upper()
+            promo_code = "HOT" + campaign_id.removeprefix("CMP-")[:12]
+            used_codes = {c.get("promo_code", "").strip().upper() for c in campaigns}
+            while promo_code in used_codes:
+                promo_code = "HOT" + uuid.uuid4().hex[:12].upper()
             tracking_params = {
                 "campaign_id": campaign_id,
                 "utm_source": utm_source,
@@ -229,9 +277,10 @@ with create_tab:
                 "promo_code": promo_code,
                 "created_at": datetime.now(timezone.utc).isoformat(),
             }
-            save_campaign(campaign)
-            st.session_state.last_campaign = campaign
-            st.rerun()
+            if save_campaign(campaign) is campaign:
+                st.session_state.last_campaign = campaign
+                st.rerun()
+            st.error("That campaign ID is already in use. Submit again to create a fresh ID.")
 
     if st.session_state.get("last_campaign"):
         campaign = st.session_state.last_campaign
@@ -327,6 +376,19 @@ with saved_tab:
                         current_campaign_link(saved_campaign),
                     )
 
+with historical_tab:
+    if historical_campaigns is None:
+        st.info("Historical campaign data is unavailable.")
+    else:
+        st.dataframe(
+            historical_campaigns.rename(columns={
+                "Campaign_ID": "Campaign ID", "Campaign_Name": "Campaign",
+                "Planned_Budget": "Planned budget",
+            }),
+            hide_index=True,
+            width="stretch",
+            column_config={"Planned budget": st.column_config.NumberColumn(format="dollar")},
+        )
 
 from interaction_ui import apply_interactions
 apply_interactions()

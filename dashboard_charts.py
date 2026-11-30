@@ -18,7 +18,7 @@ def order_day(value):
         return None
 
 
-def revenue_chart(rows, weekly=False):
+def revenue_chart(rows, weekly=False, *, monthly=False):
     totals = defaultdict(float)
     invalid = 0
     for row in rows:
@@ -26,13 +26,16 @@ def revenue_chart(rows, weekly=False):
         if day is None:
             invalid += 1
             continue
-        if weekly:
+        if monthly:
+            day = day.replace(day=1)
+        elif weekly:
             day -= timedelta(days=day.weekday())
         totals[day] += row["revenue"]
     days = sorted(totals)
     fig = go.Figure()
     # Explicit category dates prevent Plotly's single-date millisecond tick range.
     x = [day.isoformat() for day in days]
+    tick_format = "%b %Y" if monthly else "%b %d<br>%Y"
     common = dict(x=x, y=[totals[d] for d in days],
                   hovertemplate="%{x}<br>Revenue: $%{y:,.2f}<extra></extra>")
     if len(days) == 1:
@@ -52,17 +55,18 @@ def revenue_chart(rows, weekly=False):
         fig.data[0].hovertemplate = "%{customdata}<br>Revenue: $%{y:,.2f}<extra></extra>"
         indices = sorted(set(round(i * (len(days) - 1) / min(3, len(days) - 1)) for i in range(min(4, len(days)))))
         fig.update_xaxes(type="linear", tickmode="array", tickvals=[offsets[i] for i in indices],
-                         ticktext=[days[i].strftime("%b %d<br>%Y") for i in indices])
+                         ticktext=[days[i].strftime(tick_format) for i in indices])
     else:
         fig.update_xaxes(type="category", tickmode="array", tickvals=x,
-                         ticktext=[d.strftime("%b %d<br>%Y") for d in days])
-    fig.update_xaxes(title_text="Date", title_standoff=20)
+                         ticktext=[d.strftime(tick_format) for d in days])
+    fig.update_xaxes(title_text="Month" if monthly else "Date", title_standoff=20)
     fig.update_yaxes(type="linear", tickprefix="$", tickformat=",.2f", rangemode="tozero")
     if len(days) == 1 and totals[days[0]] >= 0:
         fig.update_yaxes(range=[0, totals[days[0]] * 1.25 or 1])
-    period = "week" if weekly else "date"
+    period = "month" if monthly else "week" if weekly else "date"
+    grouping_label = "monthly" if monthly else "weekly (Monday start)" if weekly else "daily"
     note = (f"Only one {period} is available for this selection; the bar shows its total revenue, not a trend."
-            if len(days) == 1 else f"Actual {'weekly (Monday start)' if weekly else 'daily'} totals, grouped by UTC date. Only observed dates are connected.")
+            if len(days) == 1 else f"Actual {grouping_label} totals, grouped by UTC date. Only observed dates are connected.")
     if not days:
         note = "No valid order dates are available for this selection."
     if invalid:

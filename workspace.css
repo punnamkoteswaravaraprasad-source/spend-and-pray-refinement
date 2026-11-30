@@ -21,7 +21,7 @@
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] {background:#FFFFFF!important;border-right:1px solid #E8E1DA;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] a {font-size:.88rem;padding:.65rem .8rem;margin:.15rem 0;border-radius:7px;}
 .stApp:has(.workspace-marker) [data-testid="stSidebar"] a[aria-current="page"] {background:#F7ECEE!important;color:#913138!important;}
-.campaign-portfolio-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.7rem 0 1.6rem;}
+.campaign-portfolio-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:.7rem 0 1.6rem;}
 .campaign-portfolio-card {background:white!important;border:1px solid #E8E1DA!important;border-radius:12px!important;padding:1.1rem 1.2rem!important;box-shadow:none!important;}
 .campaign-portfolio-label {font-size:.78rem!important;color:#786F68!important;}
 .campaign-portfolio-value {font-size:1.75rem!important;color:#242424!important;font-weight:650;letter-spacing:-.04em;margin-top:.4rem;}
