@@ -51,7 +51,7 @@
             <span>Academic prototype</span>
             <span>Synthetic data</span>
           </div>
-          <p class="cover-team"><strong>Team 8</strong> · Tulsi Heerekar, Leya Varghese, Koteswara Vara Prasad Punnam, Krishna Vamsi Elaprolu, and Vinayaka Gogikar</p>
+          <p class="cover-team"><strong>Team 8</strong> · Leya Varghese, Koteswara Vara Prasad Punnam, Krishna Vamsi Elaprolu, Vinayaka Gogikar, and Tulsi Heerekar</p>
         </div>
         <div class="hero-visual reveal">
           <div class="cover-bottles" aria-label="HotVile sauce lineup">
@@ -87,7 +87,7 @@
       <div class="container two-col intro-grid">
         <div class="section-heading reveal">
           <p class="eyebrow">Executive summary</p>
-          <h2 id="summary-title">A measurement system for a founder with limited time and budget</h2>
+          <h2 id="summary-title">A&nbsp;measurement system for a founder with limited time and budget</h2>
         </div>
         <div class="prose reveal">
           <p>HotVile sells through one online store while promoting products through paid social, influencer partnerships, farmers markets, and pop-up events. The founder can measure total sales and marketing activity, but the original process does not reliably connect an order to the campaign that may have influenced it. This leaves the founder unsure where sales come from and how to allocate a limited marketing budget.</p>
@@ -121,12 +121,6 @@
               <strong>Where should the next dollar go?</strong>
             </div>
           </div>
-        </div>
-        <div class="stakeholder-grid reveal">
-          <article><strong>Primary user</strong><span>Founder and business owner</span></article>
-          <article><strong>Data subjects</strong><span>Customers, orders, products, dates, marketing activities</span></article>
-          <article><strong>Other actors</strong><span>Customers, creators, event staff, ecommerce and advertising platforms</span></article>
-          <article><strong>Business impact</strong><span>Budget allocation, campaign learning, and measurement confidence</span></article>
         </div>
       </div>
     </section>
@@ -237,7 +231,6 @@
         <div class="section-heading reveal">
           <p class="eyebrow">Dashboard &amp; data analysis</p>
           <h2 id="insights-title">The baseline dashboard measures activity, but cannot verify contribution</h2>
-          <p>The dashboard answers what happened in sales and marketing. It also makes the unanswered attribution question visible.</p>
         </div>
         <div class="dashboard-frame reveal">
           <div class="dashboard-topbar"><span>2025 baseline dashboard</span><span class="status-dot">Synthetic data</span></div>
@@ -260,7 +253,6 @@
             <div class="chart-card attribution-card">
               <div class="chart-title"><strong>Order attribution status</strong><span>All 1,200 orders</span></div>
               <div class="donut baseline-donut" aria-label="100 percent of baseline orders are unattributed"><span><strong>100%</strong><small>unattributed</small></span></div>
-              <p>Timing patterns can support investigation, but they cannot establish causal credit.</p>
             </div>
           </div>
         </div>
@@ -278,7 +270,6 @@
         <div class="section-heading reveal">
           <p class="eyebrow">Proposed solution</p>
           <h2 id="solution-title">Spend &amp; Pray creates evidence at the campaign and order level</h2>
-          <p>The system generates tracking assets, captures customer and transaction signals, applies transparent matching rules, and reports measurement quality beside performance.</p>
         </div>
         <div class="workflow reveal" aria-label="Solution workflow">
           <article><span>01</span><div><strong>Create campaign</strong><small>Name, channel, dates, planned budget</small></div></article>
@@ -299,7 +290,6 @@
               <li>Matched, unattributed, and needs-review orders remain distinct.</li>
               <li>The dashboard combines the synthetic workbook with new storefront orders and feedback.</li>
             </ul>
-            <p><strong>Live demo route</strong> · Open Create Campaign and show the tracking link, promo code, or QR code. Use the tracked storefront to show checkout and feedback. Open Marketing Dashboard and use Refresh dashboard data to see new orders and feedback alongside Dataset 2.</p>
             <a class="button primary" href="https://ngbnmbpe5jmzuouwx8ygwp.streamlit.app/" target="_blank" rel="noreferrer">Open the live prototype</a>
           </div>
           <div class="product-scene" aria-label="HotVile product lineup">
@@ -314,10 +304,9 @@
             <p class="eyebrow">Enterprise architecture</p>
             <h3>Business process, application, data, and technology layers</h3>
             <p>The target architecture connects the founder's campaign process to the tracker, campaign manager, order matching, and KPI dashboard. Structured campaign, order, and attribution records support the application layer. Streamlit, Python, Pandas, Plotly, and file-based prototype storage support the demonstration.</p>
-            <p class="small-note">The production target would replace local CSV storage with a secured database, authentication, reliable hosting, and privacy controls.</p>
           </div>
-          <button class="image-button" type="button" data-modal-image="assets/enterprise-architecture.png" aria-label="Enlarge enterprise architecture diagram">
-            <img src="assets/enterprise-architecture.png" alt="Target enterprise architecture diagram for Spend and Pray">
+          <button class="image-button" type="button" data-modal-image="assets/enterprise-architecture-final.jpeg" aria-label="Enlarge enterprise architecture diagram">
+            <img src="assets/enterprise-architecture-final.jpeg" alt="Target enterprise architecture diagram for Spend and Pray">
             <span>Click to enlarge</span>
           </button>
         </div>
@@ -340,7 +329,6 @@
               </tbody>
             </table>
           </div>
-          <p class="definition-note">Budget-based ROAS is a planning measure. It does not represent profit, incremental return, or causal impact because actual spend, product cost, and counterfactual sales are not modeled.</p>
         </div>
       </div>
     </section>
@@ -354,8 +342,9 @@
         </div>
         <div class="comparison-controls reveal" aria-label="Comparison view">
           <button class="comparison-toggle active" type="button" data-view="annual" aria-pressed="true">Annual totals</button>
-          <button class="comparison-toggle" type="button" data-view="monthly" aria-pressed="false">Monthly averages</button>
+          <button class="comparison-toggle" type="button" data-view="monthly" aria-pressed="false">Monthly sales, orders, and ROAS</button>
         </div>
+        <p><a class="button secondary" href="https://spend-and-pray-comparison.streamlit.app/" target="_blank" rel="noreferrer">Open the live comparison dashboard</a></p>
         <div class="comparison-grid reveal" id="comparison-grid">
           <article class="comparison-card" data-monthly-before="$1,160" data-monthly-after="$1,181.68" data-annual-before="$13,920" data-annual-after="$14,180.20">
             <div class="compare-head"><h3>Sales revenue</h3><span class="positive">+1.87%</span></div>
@@ -377,15 +366,13 @@
             <div class="before-after"><div><small>2025</small><strong>100%</strong></div><div><small>2026</small><strong>75%</strong></div></div>
             <div class="compare-bars reverse"><i style="--before:100%"></i><i style="--after:75%"></i></div>
           </article>
-          <article class="comparison-card">
+          <article class="comparison-card" data-monthly-before="N/A" data-monthly-after="0.94x" data-annual-before="N/A" data-annual-after="0.822x">
             <div class="compare-head"><h3>Budget-based ROAS</h3><span class="new">New measure</span></div>
-            <div class="before-after"><div><small>2025</small><strong>N/A</strong></div><div><small>2026</small><strong>0.822x</strong></div></div>
-            <p class="metric-note">Matched revenue per dollar of planned campaign budget.</p>
+            <div class="before-after"><div><small>2025</small><strong class="before-value">N/A</strong></div><div><small>2026</small><strong class="after-value">0.822x</strong></div></div>
           </article>
           <article class="comparison-card">
             <div class="compare-head"><h3>Known-source coverage</h3><span class="new">New measure</span></div>
             <div class="before-after"><div><small>2025</small><strong>N/A</strong></div><div><small>2026</small><strong>50.08%</strong></div></div>
-            <p class="metric-note">Verified matches or classifiable customer feedback.</p>
           </article>
         </div>
         <div class="comparison-callout reveal">
@@ -408,11 +395,11 @@
           <article><span>Success</span><p>A clear measurement gap, transparent rules, a functioning prototype, measurable future-state KPIs, and limitations stated beside results.</p></article>
         </div>
         <div class="roadmap reveal" aria-label="Project roadmap">
-          <div><span>Weeks 1–3</span><strong>Frame the problem</strong><small>Goal, stakeholders, research, variables</small></div>
-          <div><span>Weeks 4–6</span><strong>Build the baseline</strong><small>Synthetic data, rules, preparation, dashboard</small></div>
-          <div><span>Weeks 7–10</span><strong>Design the solution</strong><small>KPIs, charter, architecture, interface concept</small></div>
-          <div><span>Weeks 11–14</span><strong>Develop the prototype</strong><small>Campaign tracking, storefront, matching, analytics</small></div>
-          <div><span>Weeks 15–16</span><strong>Validate and present</strong><small>Future-state comparison, QA, portfolio, rehearsal</small></div>
+          <div><span>Week 1</span><strong>Define the problem</strong><small>Problem statement, scope, stakeholders, business impact</small></div>
+          <div><span>Week 2</span><strong>Research the problem</strong><small>Sources, trends, risks, needs, attribution methods</small></div>
+          <div><span>Weeks 3–6</span><strong>Build the current-state baseline</strong><small>Dataset 1, rules, preparation, Dashboard 1, insights, KPIs, project charter</small></div>
+          <div><span>Weeks 7–13</span><strong>Develop and evaluate the solution</strong><small>Enterprise architecture, Spend &amp; Pray prototype, Dataset 2, KPI comparison dashboard</small></div>
+          <div><span>Weeks 14–15</span><strong>Finalize and present</strong><small>App and dashboards package, portfolio website, final report, QA, presentation</small></div>
         </div>
         <div class="raci reveal">
           <div class="section-heading compact"><p class="eyebrow">Responsibility matrix</p><h3>Team roles and project ownership</h3></div>
@@ -489,16 +476,15 @@
     <section class="section-pad conclusion-section" id="conclusion" aria-labelledby="conclusion-title">
       <div class="container conclusion-grid">
         <div class="section-heading light reveal">
-          <p class="eyebrow">Conclusion &amp; lessons learned</p>
-          <h2 id="conclusion-title">The project turns an invisible measurement gap into a manageable process</h2>
+          <h2 id="conclusion-title">Conclusion</h2>
           <p>Spend &amp; Pray gives the founder a practical path from separate sales and marketing records to transparent, evidence-based campaign reporting.</p>
         </div>
-        <div class="lesson-list reveal">
-          <article><strong>Measurement comes before optimization</strong><p>The founder needs trustworthy campaign and order links before shifting budget.</p></article>
-          <article><strong>Association differs from causation</strong><p>UTM, promo, QR, and feedback signals support attribution, but they do not prove incremental sales.</p></article>
-          <article><strong>Data quality belongs in the dashboard</strong><p>Coverage, unattributed orders, and needs-review records explain how much confidence the founder can place in channel comparisons.</p></article>
-          <article><strong>Next step: a controlled pilot</strong><p>Run real campaigns, monitor tracking adoption, validate rules, and add actual spend and cost data before using ROAS for investment decisions.</p></article>
-        </div>
+        <ul class="lesson-list reveal">
+          <li><strong>Measurement comes before optimization</strong><p>The founder needs trustworthy campaign and order links before shifting budget.</p></li>
+          <li><strong>Association differs from causation</strong><p>UTM, promo, QR, and feedback signals support attribution, but they do not prove incremental sales.</p></li>
+          <li><strong>Data quality belongs in the dashboard</strong><p>Coverage, unattributed orders, and needs-review records explain how much confidence the founder can place in channel comparisons.</p></li>
+          <li><strong>Next step: a controlled pilot</strong><p>Run real campaigns, monitor tracking adoption, validate rules, and add actual spend and cost data before using ROAS for investment decisions.</p></li>
+        </ul>
       </div>
       <div class="container final-cta reveal">
         <div><p class="eyebrow">Explore the solution</p><h3>Follow one campaign from setup to founder insight</h3></div>
