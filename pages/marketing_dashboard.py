@@ -408,7 +408,6 @@ with st.container(key="analytics_tiles"):
     metric_tile(d, "Attribution coverage", coverage_label, "", "analytics_coverage", "purple", "chart")
     metric_tile(e, "Known-source coverage", known_label, "", "analytics_known_source", "green", "check")
     metric_tile(f, "Budget-Based ROAS", f"{roas:.2f}x" if roas is not None else "N/A", "", "analytics_budget_roas")
-st.caption("Budget-Based ROAS divides matched revenue in the selected dates by the full planned budgets of the selected campaigns.")
 
 matched_count = int((filtered["status"] == "Matched").sum())
 evidence_rows = [
