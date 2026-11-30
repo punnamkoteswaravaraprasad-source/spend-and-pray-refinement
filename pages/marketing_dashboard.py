@@ -13,7 +13,7 @@ import streamlit as st
 
 from attribution_engine import calculate_kpis
 from collections import Counter
-from campaign_catalog import ALL_CAMPAIGNS, APP_GENERATED, HISTORICAL, campaign_group
+from campaign_catalog import ALL_CAMPAIGNS, campaign_group
 from live_data import load_new_orders, load_app_campaigns
 from dashboard_charts import revenue_chart
 from reporting import amount
@@ -208,7 +208,6 @@ for row in dataset["CAMPAIGN_BUDGET_REFERENCE"]:
         "campaign_name": row.get("Campaign_Name") or "Unnamed",
         "channel": row.get("Channel", "Unknown"),
         "budget": number(row.get("Planned_Budget")),
-        "source": HISTORICAL,
     }
     campaign["campaign_group"] = campaign_group(campaign)
     historical_by_id[campaign_id] = campaign
@@ -227,7 +226,6 @@ for app_campaign in load_app_campaigns():
         "campaign_name": app_campaign.get("campaign_name", "Unnamed"),
         "channel": app_campaign.get("channel", "Unknown"),
         "budget": number(app_campaign.get("budget")),
-        "source": APP_GENERATED,
     }
     app_row["campaign_group"] = campaign_group(app_row)
     campaigns.append(app_row)
@@ -248,7 +246,6 @@ for order in dataset["FACT_ORDER"]:
             "order_date": excel_date(order.get("Order_Date")),
             "revenue": number(order.get("Net_Revenue")),
             "status": status,
-            "campaign_source": campaign.get("source", HISTORICAL) if status == "Matched" else HISTORICAL,
             "campaign_id": campaign_id,
             "campaign_name": campaign.get("campaign_name", "Unattributed"),
             "campaign_group": campaign.get("campaign_group", ""),
@@ -263,7 +260,7 @@ for order in dataset["FACT_ORDER"]:
 frame = pd.DataFrame(
     results,
     columns=[
-        "order_id", "order_date", "revenue", "status", "campaign_id", "campaign_source",
+        "order_id", "order_date", "revenue", "status", "campaign_id",
         "campaign_name", "campaign_group", "channel", "source_confidence",
         "survey_reported_source", "survey_source_group", "feedback_response_status",
     ],
@@ -275,7 +272,6 @@ frame["order_date"] = pd.to_datetime(frame["order_date"], errors="coerce", utc=T
 new_order_rows = load_new_orders(set(frame["order_id"].astype(str)))
 for live_order in new_order_rows:
     campaign = campaign_by_id.get(live_order.get("campaign_id"))
-    live_order["campaign_source"] = campaign["source"] if campaign and live_order.get("status") == "Matched" else APP_GENERATED
     if campaign:
         live_order["campaign_group"] = campaign["campaign_group"]
         live_order["channel"] = campaign["campaign_group"]
@@ -296,15 +292,12 @@ min_date, max_date = (
 )
 
 with st.container(border=True, key="workspace_panel_marketing_dashboard_0"):
-    f1, f2, f3, f4 = st.columns([1.4, 1.1, 1.4, 1.4])
+    f1, f2, f3 = st.columns([1.1, 1.4, 1.4])
+    channel_groups = sorted({c["campaign_group"] for c in campaigns})
     with f1:
-        source = st.selectbox("Campaign Source", [ALL_CAMPAIGNS, HISTORICAL, APP_GENERATED])
-    source_campaigns = [c for c in campaigns if source in (ALL_CAMPAIGNS, c["source"])]
-    channel_groups = sorted({c["campaign_group"] for c in source_campaigns})
-    with f2:
         selected_group = st.selectbox("Channel group", ["All channels"] + channel_groups)
     channel_campaigns = [
-        c for c in source_campaigns if selected_group in ("All channels", c["campaign_group"])
+        c for c in campaigns if selected_group in ("All channels", c["campaign_group"])
     ]
     name_counts = Counter(c["campaign_name"] for c in channel_campaigns)
     campaign_options = {
@@ -312,16 +305,16 @@ with st.container(border=True, key="workspace_panel_marketing_dashboard_0"):
          else f'{c["campaign_name"]} ({c["campaign_id"]})'): c
         for c in channel_campaigns
     }
-    scope = (source, selected_group)
+    scope = selected_group
     if st.session_state.get("_campaign_filter_group") != scope:
         st.session_state["_campaign_filter_group"] = scope
         st.session_state.pop("marketing_campaign_filter", None)
-    with f3:
+    with f2:
         selected_names = st.multiselect(
             "Campaign", sorted(campaign_options), placeholder=ALL_CAMPAIGNS,
             key="marketing_campaign_filter",
         )
-    with f4:
+    with f3:
         dates = st.date_input(
             "Order date range", value=(min_date, max_date),
             min_value=min_date, max_value=max_date,
@@ -334,9 +327,6 @@ start, end = dates
 if start > end:
     st.error("The start date must be on or before the end date.")
     st.stop()
-
-if source != ALL_CAMPAIGNS:
-    frame = frame[frame["campaign_source"].eq(source)]
 
 date_scoped_frame = frame[
     frame["order_date"].dt.normalize().between(
