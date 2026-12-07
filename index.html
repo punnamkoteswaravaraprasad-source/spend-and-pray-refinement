@@ -7,7 +7,7 @@
   <title>Spend & Pray | Team 8 MRP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,16 +40,10 @@
         <div class="hero-copy reveal">
           <p class="eyebrow">Master's Research Project · IS 5960 · Team 8</p>
           <h1 id="hero-title">Spend &amp; Pray</h1>
-          <p class="hero-subtitle">From marketing guesswork to measurable decisions</p>
-          <p class="hero-lead">Spend &amp; Pray helps a small hot sauce founder connect campaign signals to orders, understand tracking quality, and make better marketing budget decisions.</p>
+          <h2 class="hero-subtitle">HotVile can see its sales, but which campaigns are driving orders?</h2>
           <div class="hero-actions">
-            <a class="button primary" href="#project-overview">Explore the project</a>
+            <a class="button primary" href="#problem">Explore the project</a>
             <a class="button secondary" href="https://ngbnmbpe5jmzuouwx8ygwp.streamlit.app/" target="_blank" rel="noreferrer">Launch prototype</a>
-          </div>
-          <div class="hero-meta">
-            <span>Saint Louis University</span>
-            <span>Academic prototype</span>
-            <span>Synthetic data</span>
           </div>
           <p class="cover-team"><strong>Team 8</strong> · Leya Varghese, Koteswara Vara Prasad Punnam, Krishna Vamsi Elaprolu, Vinayaka Gogikar, and Tulsi Heerekar</p>
         </div>
@@ -67,42 +61,27 @@
       </div>
     </section>
 
-    <section class="project-overview" id="project-overview" aria-labelledby="project-overview-title">
-      <div class="container">
-        <div class="section-heading compact reveal">
-          <h2 id="project-overview-title">Explore the project</h2>
-        </div>
-        <ol class="overview-links reveal">
-          <li><a href="#problem">Problem</a></li>
-          <li><a href="#data">Data &amp; rules</a></li>
-          <li><a href="#insights">Insights</a></li>
-          <li><a href="#solution">Solution &amp; app</a></li>
-          <li><a href="#comparison">Comparison</a></li>
-          <li><a href="#conclusion">Conclusion</a></li>
-        </ol>
-      </div>
-    </section>
-
     <section class="section-pad summary" id="summary" aria-labelledby="summary-title">
-      <div class="container two-col intro-grid">
+      <div class="container summary-layout">
         <div class="section-heading reveal">
           <p class="eyebrow">Executive summary</p>
-          <h2 id="summary-title">A&nbsp;measurement system for a founder with limited time and budget</h2>
+          <h2 id="summary-title">Spend &amp; Pray links HotVile campaigns to orders</h2>
         </div>
-        <div class="prose reveal">
-          <p>HotVile sells through one online store while promoting products through paid social, influencer partnerships, farmers markets, and pop-up events. The founder can measure total sales and marketing activity, but the original process does not reliably connect an order to the campaign that may have influenced it. This leaves the founder unsure where sales come from and how to allocate a limited marketing budget.</p>
-          <p>Team 8 studied the problem through a synthetic 2025 baseline dataset containing 1,200 orders and 214 marketing activities. The baseline makes sales volume, revenue, marketing cost, and paid-social engagement visible, while intentionally preserving the core business gap: none of the orders has a verified campaign link. Timing patterns can suggest relationships, but they cannot prove campaign contribution.</p>
-          <p>The proposed Spend &amp; Pray solution adds campaign IDs, UTM links, QR codes, promo codes, optional customer feedback, evidence-based order matching, and a founder dashboard. A 2026 future-state simulation tests how this design could improve measurement without claiming that tracking causes sales growth. The 2026 simulation includes 1,224 orders and $14,180.20 in net revenue. Verified attribution rises from 0% to 25%, known-source coverage reaches 50.08%, and budget-based ROAS becomes measurable. The simulated sales increases are scenario inputs. The prototype demonstrates the full workflow and identifies the controls needed before real deployment, including authentication, persistent storage, privacy safeguards, and validation with live campaign data.</p>
-        </div>
+        <ul class="prose summary-points reveal">
+          <li><strong>The business problem.</strong> HotVile sells through one online store and promotes its sauces through paid social, influencer partnerships, farmers markets, and pop-up events. The founder can see total sales and marketing activity, but separate records make it difficult to connect individual orders to campaigns and decide where to spend a limited budget.</li>
+          <li><strong>The baseline evidence.</strong> The synthetic 2025 dataset contains 1,200 orders and 214 marketing activities. It shows sales volume, revenue, marketing costs, and paid-social engagement. None of the orders has a verified campaign link, so timing patterns alone cannot establish which campaigns contributed to sales.</li>
+          <li><strong>The proposed solution.</strong> Spend &amp; Pray adds campaign IDs, UTM links, QR codes, and promo codes. The storefront captures available signals and invites optional customer feedback after purchase. The founder dashboard reports verified order matches and customer-reported sources separately.</li>
+          <li><strong>The simulated results.</strong> The 2026 dataset includes 1,224 orders and $14,180.20 in net revenue. Verified attribution rises from 0% to 25%, known-source coverage reaches 50.08%, and budget-based ROAS becomes measurable. Sales growth is an input to the simulation.</li>
+          <li><strong>What comes next.</strong> The prototype demonstrates the workflow from campaign setup to reporting. Before production use, the team would add authentication, persistent storage, and privacy safeguards, then test tracking and feedback with real campaign data.</li>
+        </ul>
       </div>
     </section>
 
     <section class="section-pad dark-section" id="problem" aria-labelledby="problem-title">
       <div class="container">
         <div class="section-heading light reveal">
-          <p class="eyebrow">Problem context &amp; stakeholders</p>
-          <h2 id="problem-title">Marketing activity exists, but reliable order attribution does not</h2>
-          <p>A solo founder spends across several channels and receives every purchase through one store. The current records show sales and activity separately.</p>
+          <h2 id="problem-title">Problem context &amp; stakeholders</h2>
+          <ul class="problem-intro"><li>A solo founder spends across several channels and receives every purchase through one store. The current records show sales and activity separately.</li></ul>
         </div>
         <div class="problem-layout">
           <div class="channel-stack reveal" aria-label="Marketing channels">
@@ -128,9 +107,10 @@
     <section class="section-pad" id="data" aria-labelledby="data-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">Research, data design &amp; generation rules</p>
-          <h2 id="data-title">Two synthetic datasets show the current gap and a measurable future state</h2>
-          <p>Dataset 1 represents the 2025 baseline. Dataset 2 simulates 2026 after the proposed tracking process. Both are academic scenarios, not observed business outcomes.</p>
+          <h2 class="eyebrow" id="data-title">Research, data design &amp; generation rules</h2>
+          <ul class="dataset-intro">
+            <li>We used two synthetic datasets to study campaign tracking. Dataset 1 shows the gap in the 2025 baseline, and Dataset 2 simulates how the proposed process could link campaigns to orders in 2026.</li>
+          </ul>
         </div>
 
         <div class="dataset-switcher reveal" role="tablist" aria-label="Dataset details">
@@ -199,30 +179,12 @@
         <div class="data-flow">
           <h3>How the data reaches the dashboard</h3>
           <ol>
-            <li><strong>Record</strong><span>Store orders and marketing activities in separate fact tables. Use the date dimension for consistent reporting periods.</span></li>
-            <li><strong>Link</strong><span>Add campaign IDs and tracking evidence in Dataset 2. Apply the matching rules to classify each order once.</span></li>
-            <li><strong>Report</strong><span>Aggregate orders, net revenue, attribution status, and source coverage for the selected dashboard scope.</span></li>
+            <li><strong>Record activity</strong><span>Orders and marketing activity use separate tables and share a reporting calendar.</span></li>
+            <li><strong>Match orders</strong><span>In Dataset 2, campaign IDs and tracking evidence show which orders can be matched. Each order is classified once.</span></li>
+            <li><strong>Report results</strong><span>The dashboard shows orders, net revenue, verified matches, and known-source coverage for the selected filters.</span></li>
           </ol>
         </div>
-        <div class="source-box reveal">
-          <div>
-            <span class="source-label">Verified source</span>
-            <strong>Google Analytics Help</strong>
-            <p>Custom campaign URLs support UTM parameters for identifying campaign traffic.</p>
-            <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noreferrer">Open source</a>
-          </div>
-          <div>
-            <span class="source-label">Benchmark adapted with disclosure</span>
-            <strong>End-to-end Shopify attribution case</strong>
-            <p>The 25-percentage-point scenario adapts a reported reduction in unlinked revenue. Our simulation applies it to order share, so it is a hypothesis rather than a measured result.</p>
-            <a href="https://chukhaldin.ru/en/cases/shopify-attribution-tracking-core/" target="_blank" rel="noreferrer">Open source</a>
-          </div>
-          <div>
-            <span class="source-label">Team assumption</span>
-            <strong>Attribution windows and survey behavior</strong>
-            <p>Timing windows, survey response, and classifiable-response rates support the future-state test. They require validation with real HotVile data.</p>
-          </div>
-        </div>
+
       </div>
     </section>
 
@@ -230,7 +192,7 @@
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Dashboard &amp; data analysis</p>
-          <h2 id="insights-title">The baseline dashboard measures activity, but cannot verify contribution</h2>
+          <h2 id="insights-title">The baseline dashboard measures activity, but cannot verify&nbsp;contribution</h2>
         </div>
         <div class="dashboard-frame reveal">
           <div class="dashboard-topbar"><span>2025 baseline dashboard</span><span class="status-dot">Synthetic data</span></div>
@@ -272,11 +234,11 @@
           <h2 id="solution-title">Spend &amp; Pray creates evidence at the campaign and order level</h2>
         </div>
         <div class="workflow reveal" aria-label="Solution workflow">
-          <article><span>01</span><div><strong>Create campaign</strong><small>Name, channel, dates, planned budget</small></div></article>
-          <article><span>02</span><div><strong>Generate assets</strong><small>Campaign ID, UTM link, QR code, promo code</small></div></article>
-          <article><span>03</span><div><strong>Capture order</strong><small>Store checkout and optional source feedback</small></div></article>
-          <article><span>04</span><div><strong>Match evidence</strong><small>Matched, unattributed, or needs review</small></div></article>
-          <article><span>05</span><div><strong>Review KPIs</strong><small>Revenue, orders, coverage, and budget ROAS</small></div></article>
+          <article><span>01</span><strong>Create campaign</strong></article>
+          <article><span>02</span><strong>Generate assets</strong></article>
+          <article><span>03</span><strong>Capture order</strong></article>
+          <article><span>04</span><strong>Match evidence</strong></article>
+          <article><span>05</span><strong>Review KPIs</strong></article>
         </div>
 
         <div class="app-showcase reveal">
@@ -301,12 +263,15 @@
 
         <div class="architecture-block reveal">
           <div class="architecture-copy">
-            <p class="eyebrow">Enterprise architecture</p>
-            <h3>Business process, application, data, and technology layers</h3>
-            <p>The target architecture connects the founder's campaign process to the tracker, campaign manager, order matching, and KPI dashboard. Structured campaign, order, and attribution records support the application layer. Streamlit, Python, Pandas, Plotly, and file-based prototype storage support the demonstration.</p>
+            <h3 class="eyebrow" id="enterprise-architecture">Enterprise architecture</h3>
+            <ul>
+              <li><strong>Campaign workflow.</strong> The founder creates a campaign. The system tracks campaign signals, matches orders, and reports results in the KPI dashboard.</li>
+              <li><strong>Proposed infrastructure.</strong> The design uses AWS for hosting, PostgreSQL for data storage, and OAuth 2.0 for access control.</li>
+              <li><strong>Working prototype.</strong> The Streamlit app uses Python for processing, Plotly for charts, and files for storage.</li>
+            </ul>
           </div>
-          <button class="image-button" type="button" data-modal-image="assets/enterprise-architecture-final.jpeg" aria-label="Enlarge enterprise architecture diagram">
-            <img src="assets/enterprise-architecture-final.jpeg" alt="Target enterprise architecture diagram for Spend and Pray">
+          <button class="image-button" type="button" data-modal-image="assets/enterprise-architecture-target.jpeg" aria-label="Enlarge enterprise architecture diagram">
+            <img src="assets/enterprise-architecture-target.jpeg" alt="Spend and Pray target architecture showing business processes, data and applications, and cloud infrastructure, integrations, security, and operations">
             <span>Click to enlarge</span>
           </button>
         </div>
@@ -336,15 +301,18 @@
     <section class="section-pad comparison-section" id="comparison" aria-labelledby="comparison-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">Dataset 1 vs. Dataset 2</p>
-          <h2 id="comparison-title">The simulation improves measurement, not guaranteed sales</h2>
-          <p>The 2026 simulation assumes modest sales growth and adds campaign tracking. The comparison shows how much more order-source evidence the proposed system could capture.</p>
+          <h2 id="comparison-title" class="eyebrow">Dataset 1 vs. Dataset 2</h2>
+          <ul class="dataset-intro">
+            <li>The 2026 simulation assumes modest sales growth. Comparing it with the 2025 baseline shows how campaign tracking could help HotVile identify the source of more orders.</li>
+          </ul>
         </div>
-        <div class="comparison-controls reveal" aria-label="Comparison view">
-          <button class="comparison-toggle active" type="button" data-view="annual" aria-pressed="true">Annual totals</button>
-          <button class="comparison-toggle" type="button" data-view="monthly" aria-pressed="false">Monthly sales, orders, and ROAS</button>
+        <div class="comparison-toolbar">
+          <div class="comparison-controls reveal" aria-label="Comparison view">
+            <button class="comparison-toggle active" type="button" data-view="annual" aria-pressed="true">Annual totals</button>
+            <button class="comparison-toggle" type="button" data-view="monthly" aria-pressed="false">Monthly sales, orders, and ROAS</button>
+          </div>
+          <a class="button secondary" href="https://spend-and-pray-comparison.streamlit.app/" target="_blank" rel="noreferrer">Open the live comparison dashboard</a>
         </div>
-        <p><a class="button secondary" href="https://spend-and-pray-comparison.streamlit.app/" target="_blank" rel="noreferrer">Open the live comparison dashboard</a></p>
         <div class="comparison-grid reveal" id="comparison-grid">
           <article class="comparison-card" data-monthly-before="$1,160" data-monthly-after="$1,181.68" data-annual-before="$13,920" data-annual-after="$14,180.20">
             <div class="compare-head"><h3>Sales revenue</h3><span class="positive">+1.87%</span></div>
@@ -375,34 +343,40 @@
             <div class="before-after"><div><small>2025</small><strong>N/A</strong></div><div><small>2026</small><strong>50.08%</strong></div></div>
           </article>
         </div>
-        <div class="comparison-callout reveal">
-          <strong>306 of 1,224 orders</strong>
-          <p>In the future-state simulation, 306 orders have a verified campaign link. The sales figures reflect assumptions about the simulated year. A pilot would test whether stronger tracking helps the founder make better budget decisions.</p>
-        </div>
+        <ul class="comparison-takeaway" id="comparison-takeaway">
+          <li>In the 2026 simulation, <strong>306 of 1,224 orders (25%)</strong> had a verified campaign link, up from 0% in the 2025 baseline.</li>
+        </ul>
       </div>
     </section>
 
     <section class="section-pad project-section" id="project" aria-labelledby="project-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">Project management</p>
-          <h2 id="project-title">Charter, roadmap, and shared responsibility</h2>
+          <h2 class="eyebrow" id="project-title">Project management</h2>
         </div>
-        <div class="charter-grid reveal">
-          <article><span>Goal</span><p>Analyze sales and marketing activity, examine how marketing timing relates to sales, and compare available channel metrics to support better budget decisions.</p></article>
-          <article><span>In scope</span><p>Synthetic data, campaign tracking design, dashboard analysis, KPI comparison, enterprise architecture, and a working Streamlit prototype.</p></article>
-          <article><span>Out of scope</span><p>Real payments, causal attribution, production authentication, inventory, tax, shipping, and confirmed profit measurement.</p></article>
-          <article><span>Success</span><p>A clear measurement gap, transparent rules, a functioning prototype, measurable future-state KPIs, and limitations stated beside results.</p></article>
-        </div>
-        <div class="roadmap reveal" aria-label="Project roadmap">
+        <div class="project-flow reveal">
+          <section class="project-stage" aria-labelledby="charter-stage">
+          <h3 id="charter-stage">Project charter</h3>
+        <ul class="charter-points">
+          <li><strong>Goal.</strong> Analyze sales and marketing activity, examine how marketing timing relates to sales, and compare available channel metrics to support better budget decisions.</li>
+          <li><strong>In scope.</strong> Synthetic data, campaign tracking design, dashboard analysis, KPI comparison, enterprise architecture, and a working Streamlit prototype.</li>
+          <li><strong>Out of scope.</strong> Real payments, causal attribution, production authentication, inventory, tax, shipping, and confirmed profit measurement.</li>
+          <li><strong>Success.</strong> A clear measurement gap, transparent rules, a functioning prototype, measurable future-state KPIs, and limitations stated beside results.</li>
+        </ul>
+          </section>
+          <section class="project-stage" aria-labelledby="roadmap-stage">
+          <h3 id="roadmap-stage">Project roadmap</h3>
+        <div class="roadmap" role="region" aria-labelledby="roadmap-stage" tabindex="0">
           <div><span>Week 1</span><strong>Define the problem</strong><small>Problem statement, scope, stakeholders, business impact</small></div>
           <div><span>Week 2</span><strong>Research the problem</strong><small>Sources, trends, risks, needs, attribution methods</small></div>
           <div><span>Weeks 3–6</span><strong>Build the current-state baseline</strong><small>Dataset 1, rules, preparation, Dashboard 1, insights, KPIs, project charter</small></div>
           <div><span>Weeks 7–13</span><strong>Develop and evaluate the solution</strong><small>Enterprise architecture, Spend &amp; Pray prototype, Dataset 2, KPI comparison dashboard</small></div>
           <div><span>Weeks 14–15</span><strong>Finalize and present</strong><small>App and dashboards package, portfolio website, final report, QA, presentation</small></div>
         </div>
-        <div class="raci reveal">
-          <div class="section-heading compact"><p class="eyebrow">Responsibility matrix</p><h3>Team roles and project ownership</h3></div>
+          </section>
+          <section class="project-stage" aria-labelledby="ownership-stage">
+        <div class="raci">
+          <div class="section-heading compact"><p class="eyebrow">Responsibility matrix</p><h3 id="ownership-stage">Team roles and project ownership</h3></div>
           <ul class="clean-list"><li><strong>Leya Varghese (LV)</strong> · Data Analyst</li><li><strong>Koteswara Vara Prasad Punnam (KP)</strong> · Business Process Analyst</li><li><strong>Tulsi Heerekar (TH)</strong> · Data Scientist</li><li><strong>Krishna Vamsi Elaprolu (KV)</strong> · Dashboard Developer</li><li><strong>Vinayaka Gogikar (VG)</strong> · IT Architect</li></ul>
           <details>
             <summary>View all 39 project activities</summary>
@@ -455,28 +429,26 @@
             </div>
           </details>
         </div>
+          </section>
+        </div>
       </div>
     </section>
 
     <section class="section-pad ethics-section" id="ethics" aria-labelledby="ethics-title">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Ethical &amp; social considerations</p>
-          <h2 id="ethics-title">Better measurement must protect customers and avoid overstating evidence</h2>
-        </div>
-        <div class="ethics-grid reveal">
-          <article><span>Privacy</span><h3>Collect only necessary data</h3><p>Use minimal campaign and order identifiers. Avoid collecting personal information that does not support the measurement purpose.</p></article>
-          <article><span>Transparency</span><h3>Label assumptions and synthetic results</h3><p>Distinguish observed signals, simulation rules, self-reported feedback, and owner-reviewed associations.</p></article>
-          <article><span>Fairness</span><h3>Do not treat missing data as customer behavior</h3><p>An unattributed order reflects a measurement gap. It does not mean that marketing had no influence.</p></article>
-          <article><span>Security</span><h3>Use production controls before real collection</h3><p>Add authentication, encrypted storage, access control, retention rules, and consent language before using customer data.</p></article>
-        </div>
+        <h2 class="eyebrow" id="ethics-title">Ethical &amp; social considerations</h2>
+        <ul class="ethics-points">
+          <li><strong>Privacy &amp; security.</strong> Collect only the identifiers needed to link campaigns to orders. Add access controls and encrypted storage before using real customer data.</li>
+          <li><strong>Transparency.</strong> Label the datasets as synthetic and distinguish verified campaign matches from customer-reported sources.</li>
+          <li><strong>Fairness.</strong> An order without a verified campaign link has an unknown campaign source. Marketing may still have influenced the purchase.</li>
+        </ul>
       </div>
     </section>
 
     <section class="section-pad conclusion-section" id="conclusion" aria-labelledby="conclusion-title">
       <div class="container conclusion-grid">
         <div class="section-heading light reveal">
-          <h2 id="conclusion-title">Conclusion</h2>
+          <h2 id="conclusion-title">Conclusion:</h2>
           <p>Spend &amp; Pray gives the founder a practical path from separate sales and marketing records to transparent, evidence-based campaign reporting.</p>
         </div>
         <ul class="lesson-list reveal">
@@ -486,19 +458,26 @@
           <li><strong>Next step: a controlled pilot</strong><p>Run real campaigns, monitor tracking adoption, validate rules, and add actual spend and cost data before using ROAS for investment decisions.</p></li>
         </ul>
       </div>
-      <div class="container final-cta reveal">
-        <div><p class="eyebrow">Explore the solution</p><h3>Follow one campaign from setup to founder insight</h3></div>
-        <a class="button light-button" href="https://ngbnmbpe5jmzuouwx8ygwp.streamlit.app/" target="_blank" rel="noreferrer">Launch Spend &amp; Pray</a>
-      </div>
     </section>
 
-    <section class="section-pad appendix" id="appendix" aria-labelledby="appendix-title">
+    <section class="section-pad" id="sources" aria-labelledby="sources-title">
       <div class="container">
-        <div class="section-heading reveal"><p class="eyebrow">Appendix</p><h2 id="appendix-title">Methods, limitations, and project links</h2></div>
-        <div class="appendix-grid reveal">
-          <details><summary>Prototype limitations</summary><p>The public app uses fictional records and demonstration checkout only. It has no real payments, authentication, inventory, tax, shipping, actual ad-platform spend, or causal attribution. Streamlit local writes may reset after redeployment.</p></details>
-          <details><summary>Dataset scope vs. app scope</summary><p>The portfolio comparison uses fixed research figures: 1,200 orders in Dataset 1 and 1,224 in Dataset 2. The live Marketing Dashboard starts with Dataset 2 and adds eligible new storefront orders and feedback. Use Refresh dashboard data after a test checkout.</p></details>
-          <details><summary>Sources and disclosures</summary><p>Primary source anchors include Google Analytics guidance for custom campaign URLs and the published Shopify attribution case cited above. Timing windows, response rates, and future-state outcomes are disclosed simulation assumptions. AI assisted dataset construction, validation, and documentation.</p></details>
+        <h2 id="sources-title">Sources and disclosures</h2>
+        <div class="source-box reveal">
+          <div>
+            <strong>Google Analytics Help</strong>
+            <p>Custom campaign URLs support UTM parameters for identifying campaign traffic.</p>
+            <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noreferrer">Open source</a>
+          </div>
+          <div>
+            <strong>End-to-end Shopify attribution case</strong>
+            <p>The 25-percentage-point scenario adapts a reported reduction in unlinked revenue. Our simulation applies it to order share, so it is a hypothesis rather than a measured result.</p>
+            <a href="https://chukhaldin.ru/en/cases/shopify-attribution-tracking-core/" target="_blank" rel="noreferrer">Open source</a>
+          </div>
+          <div>
+            <strong>Attribution windows and survey behavior</strong>
+            <p>Timing windows, survey response, and classifiable-response rates support the future-state test. They require validation with real HotVile data.</p>
+          </div>
         </div>
       </div>
     </section>
