@@ -173,7 +173,7 @@
 .stApp .st-key-hotvile_landing_hero {background:#FCE8D5!important;border:1px solid #F0D4BE!important;border-radius:18px!important;padding:2.4rem!important;box-shadow:0 18px 46px rgba(105,45,20,.11)!important;}
 .stApp .st-key-hotvile_landing_hero .landing-headline {font-family:Georgia,serif!important;color:#241C18!important;font-size:clamp(2.8rem,4.6vw,5rem)!important;line-height:.98!important;}
 .stApp .st-key-hotvile_landing_hero .landing-headline .flavor-orange {color:#C83D17!important;}
-.stApp .st-key-hotvile_landing_hero .landing-intro {color:#4F4037!important;}
+.stApp .st-key-hotvile_landing_hero .landing-intro {color:#000!important;}
 .landing-eyebrow,.landing-hero-notes {color:#76291A!important;}
 .stApp:has(.hotvile-landing-marker) button[kind="primary"] {background:#C83D17!important;border-color:#C83D17!important;}
 .landing-lifestyle-frame {height:clamp(330px,39vw,570px);overflow:hidden;border-radius:16px;background:#E7C5A3;box-shadow:0 16px 38px rgba(108,42,19,.16);}

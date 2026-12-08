@@ -90,7 +90,7 @@ def apply_theme():
         }
 
         [data-testid="stMetricLabel"] {
-            color: #6f5b50;
+            color: #000;
         }
 
         [data-testid="stMetricValue"] {
@@ -249,7 +249,7 @@ def apply_theme():
 
         .role-description {
             min-height: 58px;
-            color: #5d4b42;
+            color: #000;
             font-size: 1rem;
             line-height: 1.55;
         }
@@ -383,7 +383,7 @@ def apply_theme():
         }
 
         .info-card p {
-            color: #6f5b50;
+            color: #000;
             margin: 0;
             line-height: 1.45;
         }
@@ -454,7 +454,7 @@ def apply_theme():
         .heat-extra-hot { background: #562135; color: white; }
         .heat-hot { background: #fde2dd; color: #a83227; }
         .status-matched { background: #e5f5eb; color: #246b45; }
-        .status-unattributed { background: #eceff3; color: #495463; }
+        .status-unattributed { background: #eceff3; color: #000; }
         .status-review { background: #fff0c7; color: #8a5a00; }
 
         .st-key-story_setup, .st-key-story_conflict, .st-key-story_resolution { background: rgba(255,253,249,.97); border-radius: 20px; padding: 1.3rem; margin: 1rem 0 1.6rem; box-shadow: 0 12px 28px rgba(80,30,20,.12); }

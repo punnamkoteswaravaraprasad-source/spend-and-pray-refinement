@@ -446,7 +446,7 @@ def display_recent_feedback(feedback):
         .review-stars{color:#D99A2B;font-size:1.15rem;letter-spacing:2px;}
         .review-rating{color:#443630;font-weight:800;font-size:.9rem;}
         .review-comment{color:#30241F;font-size:1rem;line-height:1.5;margin:0 0 15px;}
-        .review-meta{display:flex;justify-content:space-between;gap:10px;color:#806F64;font-size:.78rem;border-top:1px solid #F0E7DF;padding-top:9px;}
+        .review-meta{display:flex;justify-content:space-between;gap:10px;color:#000;font-size:.78rem;border-top:1px solid #F0E7DF;padding-top:9px;}
         @media(max-width:700px){.review-grid{grid-template-columns:1fr;}}
         </style>
         <div class="review-grid">""" + "".join(cards) + "</div>",
@@ -513,6 +513,7 @@ def display_recovered_orders(orders):
 # ==================================================
 
 def display_feedback_dashboard(order_ids=None):
+    from workspace_ui import chart_style, show_chart
     st.divider()
     st.header("Customer satisfaction")
 
@@ -559,12 +560,12 @@ def display_feedback_dashboard(order_ids=None):
             )
             fig.update_layout(
                 template="plotly_white", paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-                font=dict(color="#2D211D", size=15), showlegend=False,
+                font=dict(color="#000", size=15), showlegend=False,
                 margin=dict(l=10, r=15, t=10, b=10), height=280,
                 xaxis_title="Number of rated responses", yaxis_title=None
             )
             fig.update_traces(textposition="outside", cliponaxis=False)
-            st.plotly_chart(fig, width="stretch")
+            show_chart(fig, "feedback_rating_distribution")
             st.caption("Star ratings reflect feedback submitted through the live app. Historical workbook responses contain source/status fields, not star ratings.")
         else:
             st.info("No live star ratings have been submitted yet. Historical survey responses are included in the response and source totals.")
@@ -576,7 +577,6 @@ def display_feedback_dashboard(order_ids=None):
             for label, count in metrics["source_counts"].most_common()
         ]
         if source_data:
-            from workspace_ui import chart_style, show_chart
             fig = px.bar(source_data, x="Responses", y="Source", orientation="h", color_discrete_sequence=["#EE512E"])
             chart_style(fig,height=max(340,len(source_data)*35))
             fig.update_yaxes(title="",autorange="reversed",showgrid=False)

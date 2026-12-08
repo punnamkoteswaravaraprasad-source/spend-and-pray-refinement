@@ -1,18 +1,16 @@
 import streamlit as st
 from workspace_ui import workspace_header, apply_workspace
 
-workspace_header('Business Process', 'From campaign setup to performance review.', 'HOTVILE')
+workspace_header('Tutorial', '', 'HOTVILE')
 
-st.markdown('<div class="overview-route"><span>Campaign setup</span><b>→</b><span>Customer checkout</span><b>→</b><span>Performance review</span></div>',unsafe_allow_html=True)
 steps = [
-    ('01', 'Set up a campaign', 'Choose a channel, schedule, and budget. Share its tracking link, promo code, or QR code.', 'pages/create_campaign.py', 'Create Campaign', ':material/add_circle:'),
-    ('02', 'Receive customer orders', 'Customers shop the HotVile store and complete checkout. Available campaign signals are saved with each order.', None, None, None),
-    ('03', 'Review performance', 'Compare revenue, orders, and channel results. See matched revenue against planned campaign budgets.', 'pages/marketing_dashboard.py', 'Marketing Dashboard', ':material/bar_chart:'),
+    ('01', 'Create a campaign', 'Open Create Campaign. Enter a name, choose a channel and dates, and set a planned budget. Select Create Campaign Assets to get your tracking link, QR code, and promo code.', 'pages/create_campaign.py', 'Create Campaign', ':material/add_circle:'),
+    ('02', 'Try a tracked order', 'Open the campaign tracking link, add a sauce to your bag, and complete checkout. After the order is confirmed, submit the optional feedback or select Skip for now.', None, None, None),
+    ('03', 'Review the results', 'In the owner view, open Marketing Dashboard and select Refresh dashboard data. Filter by campaign and date to see orders, matched revenue, and budget-based ROAS.', 'pages/marketing_dashboard.py', 'Marketing Dashboard', ':material/bar_chart:'),
 ]
-columns = st.columns(3, gap='medium')
-for column,(number,title,description,path,label,icon) in zip(columns,steps):
-    with column:
-        with st.container(border=True,key=f'workspace_panel_overview_step_{number}'):
+with st.container(horizontal=True, gap='medium', key='tutorial_cards'):
+    for number, title, description, path, label, icon in steps:
+        with st.container(border=True, height='stretch', key=f'workspace_panel_overview_step_{number}'):
             st.markdown(f'<span class="overview-step-number">{number}</span>',unsafe_allow_html=True)
             st.subheader(title)
             st.write(description)

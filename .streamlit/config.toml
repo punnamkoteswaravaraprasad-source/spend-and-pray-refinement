@@ -2,8 +2,9 @@
 primaryColor = "#D94A1D"
 backgroundColor = "#FFFCF6"
 secondaryBackgroundColor = "#F0F5EE"
-textColor = "#24332D"
+textColor = "#000000"
 font = "sans serif"
+baseFontSize = 17
 
 [browser]
 gatherUsageStats = false
